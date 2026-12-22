@@ -13,6 +13,17 @@ import { FinePaymentScreen } from './screens/FinePaymentScreen';
 import { DocumentsScreen } from './screens/DocumentsScreen';
 import { StoreScreen } from './screens/StoreScreen';
 import { AcademyScreen } from './screens/AcademyScreen';
+import {
+  DrivingLicenseScreen,
+  VehicleRegistrationScreen,
+  InsuranceScreen,
+  EmergencyContactsScreen,
+  SpeedAlertsScreen,
+  OfficerQuickPassScreen,
+  ReportIssueScreen,
+  HelpFaqsScreen,
+  ProfileDocumentsScreen,
+} from './screens/ProfileSubScreens';
 
 const STORAGE_KEY = 'niyam_app_state_v1';
 
@@ -90,6 +101,7 @@ export function App() {
   };
 
   const isMainTab = ['home', 'scan', 'stats', 'profile'].includes(view);
+  const isBlueShellView = view.startsWith('profile-') || view === 'docs';
   const statusDark = view === 'scan' && !showOnboarding;
 
   return (
@@ -132,7 +144,7 @@ export function App() {
 
       {/* Mobile App Frame (Realistic Titanium iPhone on desktop, full screen on phones) */}
       <IPhoneFrame>
-        {!isMainTab && !showOnboarding && <StatusBar dark />}
+        {!isMainTab && !isBlueShellView && !showOnboarding && <StatusBar dark />}
 
         {showOnboarding ? (
           <OnboardingScreen
@@ -198,7 +210,61 @@ export function App() {
               />
             )}
 
-            {view === 'docs' && <DocumentsScreen onBack={() => setView('home')} />}
+            {view === 'docs' && (
+              <ProfileDocumentsScreen
+                onBack={() => setView('home')}
+                onOpenDL={() => setView('profile-dl')}
+                onOpenRC={() => setView('profile-rc')}
+                onOpenQuickPass={() => setView('profile-pass')}
+              />
+            )}
+
+            {view === 'profile-docs' && (
+              <ProfileDocumentsScreen
+                onBack={() => setView('profile')}
+                onOpenDL={() => setView('profile-dl')}
+                onOpenRC={() => setView('profile-rc')}
+                onOpenQuickPass={() => setView('profile-pass')}
+              />
+            )}
+
+            {view === 'profile-dl' && (
+              <DrivingLicenseScreen
+                onBack={() => setView('profile-docs')}
+                onOpenQuickPass={() => setView('profile-pass')}
+              />
+            )}
+
+            {view === 'profile-rc' && (
+              <VehicleRegistrationScreen
+                onBack={() => setView('profile-docs')}
+                onOpenQuickPass={() => setView('profile-pass')}
+              />
+            )}
+
+            {view === 'profile-insurance' && (
+              <InsuranceScreen onBack={() => setView('profile')} />
+            )}
+
+            {view === 'profile-emergency' && (
+              <EmergencyContactsScreen onBack={() => setView('profile')} />
+            )}
+
+            {view === 'profile-alerts' && (
+              <SpeedAlertsScreen onBack={() => setView('profile')} />
+            )}
+
+            {view === 'profile-pass' && (
+              <OfficerQuickPassScreen onBack={() => setView('profile-docs')} />
+            )}
+
+            {view === 'profile-report' && (
+              <ReportIssueScreen onBack={() => setView('profile')} />
+            )}
+
+            {view === 'profile-help' && (
+              <HelpFaqsScreen onBack={() => setView('profile')} />
+            )}
 
             {view === 'store' && (
               <StoreScreen

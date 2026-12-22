@@ -81,10 +81,10 @@ export function ProfileScreen({
         {/* Documents & Insurance Group */}
         <div className="bg-white rounded-[22px] shadow-[0_2px_10px_rgba(0,0,0,0.06)] border border-[#e2e8f0] divide-y divide-[#f1f5f9] overflow-hidden">
           {[
-            { label: 'DigiLocker Documents', icon: 'figma/10cfe6dc36d9d275.svg', target: 'docs' },
-            { label: 'Acko Insurance Policy', icon: 'figma/d15262291a2e990a.svg', target: 'fine' },
-            { label: 'PUC Emission Certificate', icon: 'figma/d15262291a2e990a.svg', target: 'docs' },
-            { label: 'Aadhaar Card', icon: 'figma/10cfe6dc36d9d275.svg', target: 'docs' },
+            { label: 'DigiLocker Documents', icon: 'figma/10cfe6dc36d9d275.svg', target: 'profile-docs' },
+            { label: 'Acko Insurance Policy', icon: 'figma/d15262291a2e990a.svg', target: 'profile-insurance' },
+            { label: 'PUC Emission Certificate', icon: 'figma/d15262291a2e990a.svg', target: 'profile-docs' },
+            { label: 'Aadhaar Card', icon: 'figma/10cfe6dc36d9d275.svg', target: 'profile-docs' },
           ].map((item) => (
             <button
               key={item.label}
@@ -105,14 +105,14 @@ export function ProfileScreen({
         {/* Safety & Support Group */}
         <div className="bg-white rounded-[22px] shadow-[0_2px_10px_rgba(0,0,0,0.06)] border border-[#e2e8f0] divide-y divide-[#f1f5f9] overflow-hidden">
           {[
-            { label: 'Emergency Contacts', icon: 'figma/777f06989be388ed.svg' },
-            { label: 'Speed & Signal Alerts', icon: 'figma/8570d8f6c3d33996.svg' },
-            { label: 'Help & FAQs', icon: 'figma/f98d9d868960fe63.svg' },
-            { label: 'Report a Bug / Violation', icon: 'figma/41a486e860f30169.svg' },
+            { label: 'Emergency Contacts', icon: 'figma/777f06989be388ed.svg', target: 'profile-emergency' },
+            { label: 'Speed & Signal Alerts', icon: 'figma/8570d8f6c3d33996.svg', target: 'profile-alerts' },
+            { label: 'Help & FAQs', icon: 'figma/f98d9d868960fe63.svg', target: 'profile-help' },
+            { label: 'Report a Bug / Violation', icon: 'figma/41a486e860f30169.svg', target: 'profile-report' },
           ].map((item) => (
             <button
               key={item.label}
-              onClick={() => onNavigate('academy')}
+              onClick={() => onNavigate(item.target)}
               className="w-full px-[18px] py-[14px] flex items-center justify-between text-left hover:bg-slate-50 transition cursor-pointer"
             >
               <div className="flex items-center gap-[14px]">
@@ -147,7 +147,10 @@ export function ProfileScreen({
           <p className="font-['Lato'] font-bold text-[14.5px] text-[#1e293b]">
             My Vehicle & Devices
           </p>
-          <div className="flex items-center justify-between gap-2">
+          <button
+            onClick={() => onNavigate('profile-rc')}
+            className="w-full flex items-center justify-between gap-2 text-left cursor-pointer"
+          >
             <div className="flex items-center gap-[12px]">
               <img src={assetUrl('figma/3c2c70fa6282633e.svg')} alt="" className="w-[34px] h-[34px]" />
               <div>
@@ -158,7 +161,7 @@ export function ProfileScreen({
             <span className="bg-[#ecfdf5] px-[10px] py-[4px] rounded-full font-['Lato'] font-bold text-[9.5px] text-[#10b981]">
               RC Verified
             </span>
-          </div>
+          </button>
           <div className="flex items-center justify-between gap-2 pt-[6px] border-t border-[#f1f5f9]">
             <div className="flex items-center gap-[12px]">
               <img src={assetUrl('figma/9d25b25af931c27c.svg')} alt="" className="w-[34px] h-[34px]" />
