@@ -7,7 +7,7 @@ export function HomeScreen({
   finePaid,
   onNavigate,
   onOpenQuizModule,
-  onReplayOnboarding,
+  onOpenNotifications,
 }) {
   return (
     <div className="relative flex-1 overflow-y-auto phone-scroll bg-[#fafbfd] pb-[118px]">
@@ -51,7 +51,7 @@ export function HomeScreen({
 
         <div className="flex items-center gap-[10.6px]">
           <button
-            onClick={onReplayOnboarding}
+            onClick={onOpenNotifications}
             aria-label="Notifications"
             className="w-[45.4px] h-[45.6px] rounded-full cursor-pointer active:scale-95 transition"
           >

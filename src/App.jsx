@@ -31,6 +31,7 @@ import {
   DigiLockerWalletSheet,
 } from './screens/DocumentSubScreens';
 import { StreakScreen } from './screens/StreakScreen';
+import { NotificationsSheet, InviteFriendsSheet } from './components/ActionSheets';
 
 const STORAGE_KEY = 'niyam_app_state_v1';
 
@@ -66,6 +67,8 @@ export function App() {
   const [showSyncSheet, setShowSyncSheet] = useState(false);
   const [showShareSheet, setShowShareSheet] = useState(false);
   const [showWalletSheet, setShowWalletSheet] = useState(false);
+  const [showNotifications, setShowNotifications] = useState(false);
+  const [showInvite, setShowInvite] = useState(false);
 
   useEffect(() => {
     try {
@@ -186,7 +189,7 @@ export function App() {
                   setAcademyModuleId(id);
                   setView('academy');
                 }}
-                onReplayOnboarding={() => setShowOnboarding(true)}
+                onOpenNotifications={() => setShowNotifications(true)}
               />
             )}
 
@@ -224,7 +227,7 @@ export function App() {
                 points={points}
                 streakDays={DEMO_USER.streakDays}
                 onNavigate={handleNavigate}
-                onReplayOnboarding={() => setShowOnboarding(true)}
+                onOpenInvite={() => setShowInvite(true)}
                 onResetDemo={handleResetDemo}
                 onBack={() => setView('home')}
               />
@@ -369,6 +372,13 @@ export function App() {
             )}
 
             {showSyncSheet && <SyncDocumentSheet onClose={() => setShowSyncSheet(false)} />}
+            {showNotifications && (
+              <NotificationsSheet
+                onClose={() => setShowNotifications(false)}
+                onNavigate={handleNavigate}
+              />
+            )}
+            {showInvite && <InviteFriendsSheet onClose={() => setShowInvite(false)} />}
             {showShareSheet && (
               <ShareOptionsSheet
                 docLabel={

@@ -7,7 +7,7 @@ export function ProfileScreen({
   points,
   streakDays,
   onNavigate,
-  onReplayOnboarding,
+  onOpenInvite,
   onResetDemo,
   onBack,
 }) {
@@ -61,7 +61,7 @@ export function ProfileScreen({
       <div className="relative z-10 flex flex-col gap-[16px] px-[17px]">
         {/* Invite Friends Card */}
         <button
-          onClick={onReplayOnboarding}
+          onClick={onOpenInvite}
           className="bg-white rounded-[22px] px-[18px] py-[16px] shadow-[0_2px_10px_rgba(0,0,0,0.06)] border border-[#e2e8f0] flex items-center justify-between cursor-pointer hover:bg-slate-50 transition"
         >
           <div className="flex items-center gap-[14px]">
@@ -190,7 +190,7 @@ export function ProfileScreen({
             <img src={assetUrl('figma/671944423b941ce5.svg')} alt="" className="w-[6px] h-[12px]" />
           </div>
           <button
-            onClick={onResetDemo || onReplayOnboarding}
+            onClick={onResetDemo}
             className="w-full text-left px-[18px] py-[13px] font-['Lato'] font-bold text-[13px] text-[#ef4444] hover:bg-red-50/60 transition cursor-pointer"
           >
             Reset Demo / Sign Out
