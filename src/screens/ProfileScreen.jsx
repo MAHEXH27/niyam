@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { DEMO_USER } from '../data/niyamData';
 
-export function ProfileScreen({ points, streakDays, onNavigate, onReplayOnboarding }) {
+export function ProfileScreen({ points, streakDays, onNavigate, onReplayOnboarding, onResetDemo }) {
   const initials = DEMO_USER.name
     .split(' ')
     .map((p) => p[0])
@@ -114,6 +114,22 @@ export function ProfileScreen({ points, streakDays, onNavigate, onReplayOnboardi
           </div>
           <ChevronRight className="w-4 h-4 text-[#94A3B8]" />
         </button>
+
+        {onResetDemo && (
+          <button
+            onClick={onResetDemo}
+            className="w-full flex items-center gap-3 p-4 text-left hover:bg-red-50/60 transition cursor-pointer"
+          >
+            <div className="w-10 h-10 rounded-xl bg-[#FEF2F2] text-[#DC2626] flex items-center justify-center shrink-0">
+              <RotateCcw className="w-5 h-5" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-[13.5px] font-bold text-[#DC2626]">Reset Demo Progress</p>
+              <p className="text-[11px] text-[#64748B]">Restore starting points, fine & lessons</p>
+            </div>
+            <ChevronRight className="w-4 h-4 text-[#94A3B8]" />
+          </button>
+        )}
       </div>
     </div>
   );

@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { QUIZ_MODULES } from '../data/niyamData';
 import { PhoneHeader } from '../components/PhoneHeader';
+import { assetUrl } from '../utils/assetUrl';
 
 export function AcademyScreen({
   initialModuleId,
@@ -48,7 +49,7 @@ export function AcademyScreen({
           <div className="bg-white rounded-[28px] p-5 border border-slate-100 shadow-sm text-center space-y-4">
             <div className="w-40 h-40 mx-auto rounded-3xl overflow-hidden bg-[#EBF4FF]">
               <img
-                src="/images/quiz-waiver-shield.jpg"
+                src={assetUrl('images/quiz-waiver-shield.jpg')}
                 alt="Module shield unlocked"
                 className="w-full h-full object-cover"
               />

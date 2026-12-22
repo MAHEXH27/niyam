@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ShieldCheck } from 'lucide-react';
 import { DEMO_USER, QUIZ_MODULES } from './data/niyamData';
 import { StatusBar } from './components/StatusBar';
@@ -13,18 +13,59 @@ import { DocumentsScreen } from './screens/DocumentsScreen';
 import { StoreScreen } from './screens/StoreScreen';
 import { AcademyScreen } from './screens/AcademyScreen';
 
+const STORAGE_KEY = 'niyam_app_state_v1';
+
 const INITIAL_COMPLETED = QUIZ_MODULES.reduce((acc, m) => {
   if (m.completedByDefault) acc[m.id] = true;
   return acc;
 }, {});
 
+function loadSavedState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
+
 export function App() {
+  const saved = loadSavedState();
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [view, setView] = useState('home'); // home | scan | stats | profile | fine | docs | store | academy | streak
-  const [points, setPoints] = useState(DEMO_USER.points);
-  const [finePaid, setFinePaid] = useState(false);
-  const [completedQuizzes, setCompletedQuizzes] = useState(INITIAL_COMPLETED);
+  const [points, setPoints] = useState(
+    typeof saved?.points === 'number' ? saved.points : DEMO_USER.points
+  );
+  const [finePaid, setFinePaid] = useState(Boolean(saved?.finePaid));
+  const [completedQuizzes, setCompletedQuizzes] = useState(
+    saved?.completedQuizzes && typeof saved.completedQuizzes === 'object'
+      ? saved.completedQuizzes
+      : INITIAL_COMPLETED
+  );
   const [academyModuleId, setAcademyModuleId] = useState(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ points, finePaid, completedQuizzes })
+      );
+    } catch {
+      // Ignore storage quota or private-mode errors
+    }
+  }, [points, finePaid, completedQuizzes]);
+
+  const handleResetDemo = () => {
+    setPoints(DEMO_USER.points);
+    setFinePaid(false);
+    setCompletedQuizzes(INITIAL_COMPLETED);
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore
+    }
+  };
 
   const handleCompleteModule = (moduleId, earnedPts) => {
     setCompletedQuizzes((prev) => {
@@ -137,6 +178,7 @@ export function App() {
                 streakDays={DEMO_USER.streakDays}
                 onNavigate={handleNavigate}
                 onReplayOnboarding={() => setShowOnboarding(true)}
+                onResetDemo={handleResetDemo}
               />
             )}
 

@@ -1,3 +1,5 @@
+import { assetUrl } from '../utils/assetUrl';
+
 export const DEMO_USER = {
   name: 'Ananya Rajesh Rathi',
   shortName: 'Ananya',
@@ -33,7 +35,7 @@ export const ONBOARDING_INTRO = [
     title: 'Keep Every Document Ready',
     subtitle:
       'Verify your RC, Driving License, Insurance, and PUC from DigiLocker in one tap—no frantic roadside searches.',
-    image: '/images/onb-intro-digilocker.jpg',
+    image: assetUrl('images/onb-intro-digilocker.jpg'),
   },
   {
     id: 'academy',
@@ -41,7 +43,7 @@ export const ONBOARDING_INTRO = [
     title: 'Turn Road Rules Into Relief',
     subtitle:
       'Short visual traffic-safety lessons build real riding habits and unlock instant challan waiver eligibility.',
-    image: '/images/onb-intro-academy.jpg',
+    image: assetUrl('images/onb-intro-academy.jpg'),
   },
   {
     id: 'rewards',
@@ -49,7 +51,7 @@ export const ONBOARDING_INTRO = [
     title: 'Earn Rewards For Riding Safe',
     subtitle:
       'Build daily safe-riding streaks to unlock points and redeem BIS helmets, riding gear, parking passes, and vouchers.',
-    image: '/images/onb-intro-rewards.jpg',
+    image: assetUrl('images/onb-intro-rewards.jpg'),
   },
 ];
 
@@ -59,21 +61,21 @@ export const ONBOARDING_SETUP = [
     title: 'BIS Helmet Check',
     description: 'Confirm ISI-marked full or open-face helmet with buckled chinstrap for rider & pillion.',
     action: 'Confirm Helmet',
-    image: '/images/onb-setup-helmet.jpg',
+    image: assetUrl('images/onb-setup-helmet.jpg'),
   },
   {
     id: 'insurance',
     title: 'Insurance Shield',
     description: 'Link Acko Safe-Rider Shield to cover up to 85% co-pay waiver on first-time minor violations.',
     action: 'Link Insurance',
-    image: '/images/onb-setup-insurance.jpg',
+    image: assetUrl('images/onb-setup-insurance.jpg'),
   },
   {
     id: 'digilocker',
     title: 'DigiLocker Sync',
     description: 'Import verified RC, DL, Insurance & PUC records stored securely on your device.',
     action: 'Sync DigiLocker',
-    image: '/images/onb-setup-digilocker.jpg',
+    image: assetUrl('images/onb-setup-digilocker.jpg'),
   },
 ];
 
@@ -133,7 +135,7 @@ export const STORE_PRODUCTS = [
     rating: 4.8,
     reviews: 312,
     tag: 'Best Seller',
-    image: '/images/store-helmet.jpg',
+    image: assetUrl('images/store-helmet.jpg'),
     description:
       'Lightweight polycarbonate shell with quick-release micrometric chinstrap, anti-scratch visor, and dual top air vents built for Pune city commutes.',
     highlights: [
@@ -152,7 +154,7 @@ export const STORE_PRODUCTS = [
     rating: 4.6,
     reviews: 184,
     tag: 'Popular',
-    image: '/images/store-gloves.jpg',
+    image: assetUrl('images/store-gloves.jpg'),
     description:
       'Breathable knuckle-protected gloves with touchscreen index fingertips and anti-slip palm grip for rainy monsoons and highway rides.',
     highlights: [
@@ -171,7 +173,7 @@ export const STORE_PRODUCTS = [
     rating: 4.7,
     reviews: 129,
     tag: 'Night Safe',
-    image: '/images/store-visor.jpg',
+    image: assetUrl('images/store-visor.jpg'),
     description:
       'Optical-grade clear replacement visor with UV400 filter and anti-fog inner coating—keeps night and monsoon vision crystal sharp.',
     highlights: [
@@ -190,7 +192,7 @@ export const STORE_PRODUCTS = [
     rating: 4.5,
     reviews: 241,
     tag: 'Essential',
-    image: '/images/store-mount.jpg',
+    image: assetUrl('images/store-mount.jpg'),
     description:
       'Vibration-damped handlebar mount that locks your phone securely over speed breakers so you never glance down while navigating.',
     highlights: [
@@ -209,7 +211,7 @@ export const STORE_PRODUCTS = [
     rating: 4.8,
     reviews: 95,
     tag: 'Monsoon Pick',
-    image: '/images/store-rain-jacket.jpg',
+    image: assetUrl('images/store-rain-jacket.jpg'),
     description:
       'Waterproof seam-sealed riding shell that folds into its own palm-sized pouch—fits easily under an Activa 6G seat.',
     highlights: [
@@ -228,7 +230,7 @@ export const STORE_PRODUCTS = [
     rating: 4.4,
     reviews: 163,
     tag: 'New',
-    image: '/images/store-usb-charger.jpg',
+    image: assetUrl('images/store-usb-charger.jpg'),
     description:
       'IP66 dust- and splash-proof fast charger with smart voltage cut-off to protect your scooter battery during long rides.',
     highlights: [
@@ -247,7 +249,7 @@ export const STORE_PRODUCTS = [
     rating: 4.6,
     reviews: 418,
     tag: 'Civic Perk',
-    image: '/images/store-parking.jpg',
+    image: assetUrl('images/store-parking.jpg'),
     description:
       'Contactless QR parking credits valid across FC Road, JM Road, Kothrud, and Pune Metro feeder zones.',
     highlights: [
@@ -266,7 +268,7 @@ export const STORE_PRODUCTS = [
     rating: 4.9,
     reviews: 604,
     tag: 'Instant',
-    image: '/images/store-voucher.jpg',
+    image: assetUrl('images/store-voucher.jpg'),
     description:
       'Redeem your safe-riding points for instant fuel or public EV charging credits accepted at participating Pune stations.',
     highlights: [
@@ -295,13 +297,13 @@ export const QUIZ_MODULES = [
     duration: '3 min • 3 questions',
     points: 50,
     completedByDefault: false,
-    image: '/images/quiz-hero-helmet.jpg',
+    image: assetUrl('images/quiz-hero-helmet.jpg'),
     summary:
       'Learn why chinstrap locking, pillion helmets, and clear visors dramatically reduce city injury risk and prevent common challans.',
     questions: [
       {
         id: 'q1',
-        image: '/images/quiz-q1-chinstrap.jpg',
+        image: assetUrl('images/quiz-q1-chinstrap.jpg'),
         prompt: 'When is a BIS/ISI-marked helmet legally considered worn correctly?',
         options: [
           'Resting on your head even with the strap open',
@@ -315,7 +317,7 @@ export const QUIZ_MODULES = [
       },
       {
         id: 'q2',
-        image: '/images/quiz-q2-pillion.jpg',
+        image: assetUrl('images/quiz-q2-pillion.jpg'),
         prompt: 'Who must wear a protective helmet on a two-wheeler in Pune?',
         options: [
           'Only the rider',
@@ -329,7 +331,7 @@ export const QUIZ_MODULES = [
       },
       {
         id: 'q3',
-        image: '/images/quiz-q3-visor.jpg',
+        image: assetUrl('images/quiz-q3-visor.jpg'),
         prompt: 'Which visor choice is safest for night and monsoon riding?',
         options: [
           'Dark tinted visor to block oncoming headlights',
@@ -350,12 +352,12 @@ export const QUIZ_MODULES = [
     duration: '2 min • 2 questions',
     points: 35,
     completedByDefault: true,
-    image: '/images/quiz-mod-amber.jpg',
+    image: assetUrl('images/quiz-mod-amber.jpg'),
     summary: 'How to read blinking yellow signals safely during late-night or low-traffic hours.',
     questions: [
       {
         id: 'a1',
-        image: '/images/quiz-mod-amber.jpg',
+        image: assetUrl('images/quiz-mod-amber.jpg'),
         prompt: 'What should you do when approaching a flashing amber traffic light?',
         options: [
           'Speed up to clear the junction quickly',
@@ -369,7 +371,7 @@ export const QUIZ_MODULES = [
       },
       {
         id: 'a2',
-        image: '/images/quiz-mod-amber.jpg',
+        image: assetUrl('images/quiz-mod-amber.jpg'),
         prompt: 'Who gets priority when a crossing pedestrian steps onto a zebra crossing at a flashing amber light?',
         options: [
           'The vehicle in the fast lane',
@@ -390,12 +392,12 @@ export const QUIZ_MODULES = [
     duration: '2 min • 1 question',
     points: 25,
     completedByDefault: false,
-    image: '/images/quiz-mod-school.jpg',
+    image: assetUrl('images/quiz-mod-school.jpg'),
     summary: 'Safe speed limits, no-honking etiquette, and unpredictable crossing hazards near schools.',
     questions: [
       {
         id: 's1',
-        image: '/images/quiz-mod-school.jpg',
+        image: assetUrl('images/quiz-mod-school.jpg'),
         prompt: 'What is the safest approach when passing a school zone during dispersal hours?',
         options: [
           'Maintain 50 km/h and weave around buses',
@@ -416,12 +418,12 @@ export const QUIZ_MODULES = [
     duration: '2 min • 1 question',
     points: 25,
     completedByDefault: false,
-    image: '/images/quiz-mod-roundabout.jpg',
+    image: assetUrl('images/quiz-mod-roundabout.jpg'),
     summary: 'Master lane discipline and yielding rules at busy city circles and junctions.',
     questions: [
       {
         id: 'r1',
-        image: '/images/quiz-mod-roundabout.jpg',
+        image: assetUrl('images/quiz-mod-roundabout.jpg'),
         prompt: 'In India, who has priority when entering a roundabout?',
         options: [
           'Traffic already circulating inside from your right',
@@ -442,12 +444,12 @@ export const QUIZ_MODULES = [
     duration: '2 min • 1 question',
     points: 25,
     completedByDefault: false,
-    image: '/images/quiz-mod-braking.jpg',
+    image: assetUrl('images/quiz-mod-braking.jpg'),
     summary: 'Smooth CBS/ABS braking technique on wet roads and what digital docs traffic police accept.',
     questions: [
       {
         id: 'b1',
-        image: '/images/quiz-mod-braking.jpg',
+        image: assetUrl('images/quiz-mod-braking.jpg'),
         prompt: 'Are Driving License and RC shown in DigiLocker legally valid during a traffic check?',
         options: [
           'No, only laminated physical cards count',
