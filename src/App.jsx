@@ -24,6 +24,11 @@ import {
   HelpFaqsScreen,
   ProfileDocumentsScreen,
 } from './screens/ProfileSubScreens';
+import {
+  PucCertificateScreen,
+  SyncDocumentSheet,
+  ShareOptionsSheet,
+} from './screens/DocumentSubScreens';
 
 const STORAGE_KEY = 'niyam_app_state_v1';
 
@@ -56,6 +61,8 @@ export function App() {
       : INITIAL_COMPLETED
   );
   const [academyModuleId, setAcademyModuleId] = useState(null);
+  const [showSyncSheet, setShowSyncSheet] = useState(false);
+  const [showShareSheet, setShowShareSheet] = useState(false);
 
   useEffect(() => {
     try {
@@ -215,7 +222,9 @@ export function App() {
                 onBack={() => setView('home')}
                 onOpenDL={() => setView('profile-dl')}
                 onOpenRC={() => setView('profile-rc')}
+                onOpenPUC={() => setView('profile-puc')}
                 onOpenQuickPass={() => setView('profile-pass')}
+                onOpenSync={() => setShowSyncSheet(true)}
               />
             )}
 
@@ -224,7 +233,9 @@ export function App() {
                 onBack={() => setView('profile')}
                 onOpenDL={() => setView('profile-dl')}
                 onOpenRC={() => setView('profile-rc')}
+                onOpenPUC={() => setView('profile-puc')}
                 onOpenQuickPass={() => setView('profile-pass')}
+                onOpenSync={() => setShowSyncSheet(true)}
               />
             )}
 
@@ -232,6 +243,14 @@ export function App() {
               <DrivingLicenseScreen
                 onBack={() => setView('profile-docs')}
                 onOpenQuickPass={() => setView('profile-pass')}
+                onOpenShare={() => setShowShareSheet(true)}
+              />
+            )}
+
+            {view === 'profile-puc' && (
+              <PucCertificateScreen
+                onBack={() => setView('profile-docs')}
+                onOpenShare={() => setShowShareSheet(true)}
               />
             )}
 
@@ -284,6 +303,18 @@ export function App() {
             )}
 
             {isMainTab && <BottomNav activeTab={view} onSelectTab={handleNavigate} />}
+
+            {showSyncSheet && <SyncDocumentSheet onClose={() => setShowSyncSheet(false)} />}
+            {showShareSheet && (
+              <ShareOptionsSheet
+                docLabel={
+                  view === 'profile-puc'
+                    ? 'PUC Certificate - PUCC-MH12-90412'
+                    : 'Driving License (DL) - MH12 2024091876'
+                }
+                onClose={() => setShowShareSheet(false)}
+              />
+            )}
           </>
         )}
       </IPhoneFrame>

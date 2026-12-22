@@ -67,9 +67,21 @@ function Toggle({ checked, onChange }) {
 }
 
 /* 1. Driving License (36:2996) */
-export function DrivingLicenseScreen({ onBack, onOpenQuickPass }) {
+export function DrivingLicenseScreen({ onBack, onOpenQuickPass, onOpenShare }) {
   return (
-    <BlueScreenShell title="Driving License" onBack={onBack}>
+    <BlueScreenShell
+      title="Driving License"
+      onBack={onBack}
+      rightSlot={
+        <button
+          onClick={onOpenShare}
+          aria-label="Share options"
+          className="h-[45.6px] w-[45.4px] rounded-full cursor-pointer active:scale-95 transition shrink-0"
+        >
+          <img src={assetUrl('figma/7880186789b29657.svg')} alt="" className="w-full h-full" />
+        </button>
+      }
+    >
       <VerifiedPill />
 
       <div className="bg-white rounded-[22px] p-[16px] shadow-[0_2px_10px_rgba(0,0,0,0.06)] border border-[#e2e8f0] space-y-[14px]">
@@ -1006,7 +1018,14 @@ export function HelpFaqsScreen({ onBack }) {
 }
 
 /* 9. Profile Documents Wallet (36:3660) */
-export function ProfileDocumentsScreen({ onBack, onOpenDL, onOpenRC, onOpenQuickPass }) {
+export function ProfileDocumentsScreen({
+  onBack,
+  onOpenDL,
+  onOpenRC,
+  onOpenPUC,
+  onOpenQuickPass,
+  onOpenSync,
+}) {
   return (
     <BlueScreenShell
       title="Documents"
@@ -1066,15 +1085,17 @@ export function ProfileDocumentsScreen({ onBack, onOpenDL, onOpenRC, onOpenQuick
           More Verified Documents
         </p>
         {[
-          ['PUC Emission Certificate', 'PUCC-MH12-90412 | Valid Dec 2026', 'VALID', 'bg-[#ecfdf5] text-[#10b981]'],
-          ['Aadhaar Card (e-KYC)', '•••• •••• 8912 • UIDAI Verified', 'VERIFIED', 'bg-[#eff6ff] text-[#2563eb]'],
-          ['MIT College Student ID', 'B.Des | Roll #2025-192', 'ACTIVE', 'bg-[#eff6ff] text-[#2563eb]'],
-        ].map(([title, sub, status, cls], idx) => (
-          <div
+          ['PUC Emission Certificate', 'PUCC-MH12-90412 | Valid Dec 2026', 'VALID', 'bg-[#ecfdf5] text-[#10b981]', onOpenPUC],
+          ['Aadhaar Card (e-KYC)', '•••• •••• 8912 • UIDAI Verified', 'VERIFIED', 'bg-[#eff6ff] text-[#2563eb]', null],
+          ['MIT College Student ID', 'B.Des | Roll #2025-192', 'ACTIVE', 'bg-[#eff6ff] text-[#2563eb]', null],
+        ].map(([title, sub, status, cls, action], idx) => (
+          <button
             key={title}
-            className={`flex items-center justify-between gap-2 ${
-              idx > 0 ? 'pt-[10px] border-t border-[#f1f5f9]' : ''
-            }`}
+            type="button"
+            onClick={() => action && action()}
+            className={`w-full flex items-center justify-between gap-2 text-left ${
+              action ? 'cursor-pointer' : 'cursor-default'
+            } ${idx > 0 ? 'pt-[10px] border-t border-[#f1f5f9]' : ''}`}
           >
             <div>
               <p className="font-['Lato'] font-bold text-[12.5px] text-[#1e293b]">{title}</p>
@@ -1083,11 +1104,14 @@ export function ProfileDocumentsScreen({ onBack, onOpenDL, onOpenRC, onOpenQuick
             <span className={`font-['Lato'] font-bold text-[9px] px-[10px] py-[3px] rounded-full shrink-0 ${cls}`}>
               {status}
             </span>
-          </div>
+          </button>
         ))}
       </div>
 
-      <div className="bg-[#eff6ff] border border-[#bfdbfe] rounded-[18px] p-[14px] flex items-center justify-between">
+      <button
+        onClick={onOpenSync}
+        className="w-full text-left bg-[#eff6ff] border border-[#bfdbfe] rounded-[18px] p-[14px] flex items-center justify-between cursor-pointer"
+      >
         <div>
           <p className="font-['Lato'] font-bold text-[12.5px] text-[#1e3a8a]">Auto-Sync Active</p>
           <p className="font-['Lato'] text-[10.5px] text-[#64748b]">Last checked: Today, 11:02 AM</p>
@@ -1095,7 +1119,7 @@ export function ProfileDocumentsScreen({ onBack, onOpenDL, onOpenRC, onOpenQuick
         <span className="bg-[#2563eb] text-white font-['Lato'] font-bold text-[9.5px] px-[12px] py-[6px] rounded-full">
           SYNC NOW
         </span>
-      </div>
+      </button>
 
       <div className="bg-white rounded-[20px] p-[15px] shadow-[0_2px_10px_rgba(0,0,0,0.06)] border border-[#e2e8f0] space-y-[4px]">
         <p className="font-['Lato'] font-bold text-[13px] text-[#1e293b]">Encrypted Offline Vault</p>
