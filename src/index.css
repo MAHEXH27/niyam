@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  --niyam-blue: #1677FF;
+  --niyam-blue-dark: #0B57D0;
+  --niyam-blue-soft: #EBF4FF;
+  --niyam-navy: #0F172A;
+  --niyam-slate: #475569;
+  --niyam-muted: #64748B;
+  --niyam-border: #E2E8F0;
+  --niyam-surface: #FFFFFF;
+  --niyam-bg: #F5F8FC;
+  --niyam-success: #16A34A;
+  --niyam-success-soft: #ECFDF3;
+  --niyam-warning: #D97706;
+  --niyam-warning-soft: #FFFBEB;
+  --niyam-danger: #DC2626;
+  --niyam-danger-soft: #FEF2F2;
+  --niyam-gold: #F59E0B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Lato', 'Inter', system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at top left, #dcebff 0%, #f4f7fb 48%, #e8eef7 100%);
+  color: var(--niyam-navy);
+  margin: 0;
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: 'Anton SC', 'Lato', sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.font-inter {
+  font-family: 'Inter', 'Lato', sans-serif;
+}
+
+/* Clean custom scrollbar inside the mobile phone viewport */
+.phone-scroll::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+}
+.phone-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+@media (min-width: 640px) {
+  .phone-frame {
+    width: 402px;
+    height: 874px;
+    border-radius: 45.5px;
+    box-shadow:
+      0 30px 70px rgba(15, 23, 42, 0.16),
+      0 8px 20px rgba(15, 23, 42, 0.08),
+      0 0 0 10px #0f172a,
+      0 0 0 12px #334155;
+  }
+}
+
+@media (max-width: 639px) {
+  .phone-frame {
+    width: 100%;
+    min-height: 100dvh;
+    height: 100dvh;
+    border-radius: 0;
+  }
+}

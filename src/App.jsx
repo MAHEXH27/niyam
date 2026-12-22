@@ -1,0 +1,182 @@
+import React, { useState } from 'react';
+import { ShieldCheck } from 'lucide-react';
+import { DEMO_USER, QUIZ_MODULES } from './data/niyamData';
+import { StatusBar } from './components/StatusBar';
+import { BottomNav } from './components/BottomNav';
+import { OnboardingScreen } from './screens/OnboardingScreen';
+import { HomeScreen } from './screens/HomeScreen';
+import { ScanScreen } from './screens/ScanScreen';
+import { StatsScreen } from './screens/StatsScreen';
+import { ProfileScreen } from './screens/ProfileScreen';
+import { FinePaymentScreen } from './screens/FinePaymentScreen';
+import { DocumentsScreen } from './screens/DocumentsScreen';
+import { StoreScreen } from './screens/StoreScreen';
+import { AcademyScreen } from './screens/AcademyScreen';
+
+const INITIAL_COMPLETED = QUIZ_MODULES.reduce((acc, m) => {
+  if (m.completedByDefault) acc[m.id] = true;
+  return acc;
+}, {});
+
+export function App() {
+  const [showOnboarding, setShowOnboarding] = useState(false);
+  const [view, setView] = useState('home'); // home | scan | stats | profile | fine | docs | store | academy | streak
+  const [points, setPoints] = useState(DEMO_USER.points);
+  const [finePaid, setFinePaid] = useState(false);
+  const [completedQuizzes, setCompletedQuizzes] = useState(INITIAL_COMPLETED);
+  const [academyModuleId, setAcademyModuleId] = useState(null);
+
+  const handleCompleteModule = (moduleId, earnedPts) => {
+    setCompletedQuizzes((prev) => {
+      if (prev[moduleId]) return prev;
+      setPoints((p) => p + earnedPts);
+      return { ...prev, [moduleId]: true };
+    });
+  };
+
+  const handleRedeemPoints = (cost) => {
+    setPoints((p) => Math.max(0, p - cost));
+  };
+
+  const handleNavigate = (target) => {
+    if (target === 'academy') setAcademyModuleId(null);
+    if (target === 'streak') {
+      setView('stats');
+      return;
+    }
+    setView(target);
+  };
+
+  const isMainTab = ['home', 'scan', 'stats', 'profile'].includes(view);
+  const statusDark = view === 'scan' && !showOnboarding;
+
+  return (
+    <div className="min-h-screen w-full flex flex-col lg:flex-row items-center justify-center sm:py-8 sm:px-6 gap-10">
+      {/* Desktop Showcase Sidebar */}
+      <aside className="hidden lg:flex flex-col max-w-sm space-y-4 text-left">
+        <div className="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-white border border-blue-100 shadow-sm text-[#1677FF] text-[12px] font-black">
+          <ShieldCheck className="w-4 h-4" />
+          <span>Open-Source Interactive Prototype</span>
+        </div>
+        <h1 className="font-display text-[54px] leading-none text-[#0F172A]">NIYAM</h1>
+        <p className="text-[15px] text-[#475569] leading-relaxed">
+          A civic road-safety app built for Indian two-wheeler riders. Keep DigiLocker docs ready,
+          unlock up to <strong>85% insurance co-pay waivers</strong> on minor challans, build daily
+          safe-riding streaks, and redeem rewards gear.
+        </p>
+        <div className="grid grid-cols-2 gap-2.5 pt-2 text-[12.5px]">
+          {[
+            ['Home Dashboard', () => { setShowOnboarding(false); setView('home'); }],
+            ['Safety Academy', () => { setShowOnboarding(false); setAcademyModuleId(null); setView('academy'); }],
+            ['Rewards Store', () => { setShowOnboarding(false); setView('store'); }],
+            ['Fine Waiver Flow', () => { setShowOnboarding(false); setView('fine'); }],
+            ['Documents Vault', () => { setShowOnboarding(false); setView('docs'); }],
+            ['Onboarding Tour', () => setShowOnboarding(true)],
+          ].map(([label, action]) => (
+            <button
+              key={label}
+              onClick={action}
+              className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-[#1677FF] hover:text-white border border-slate-200 hover:border-[#1677FF] text-[#0F172A] font-bold text-left transition shadow-sm cursor-pointer"
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <p className="text-[12px] text-[#64748B] pt-1">
+          Designed & built by Mahesh Peetharam Chhariya • Demo data only (no real payments or API
+          calls).
+        </p>
+      </aside>
+
+      {/* Mobile App Frame (402×874 on desktop, full screen on phones) */}
+      <main
+        className={`phone-frame relative overflow-hidden flex flex-col ${
+          statusDark ? 'bg-[#0F172A]' : 'bg-[#F5F8FC]'
+        }`}
+      >
+        <StatusBar dark={statusDark} />
+
+        {showOnboarding ? (
+          <OnboardingScreen
+            onFinish={() => {
+              setShowOnboarding(false);
+              setView('home');
+            }}
+          />
+        ) : (
+          <>
+            {view === 'home' && (
+              <HomeScreen
+                points={points}
+                streakDays={DEMO_USER.streakDays}
+                finePaid={finePaid}
+                completedQuizzes={completedQuizzes}
+                onNavigate={handleNavigate}
+                onOpenQuizModule={(id) => {
+                  setAcademyModuleId(id);
+                  setView('academy');
+                }}
+                onReplayOnboarding={() => setShowOnboarding(true)}
+              />
+            )}
+
+            {view === 'scan' && (
+              <ScanScreen
+                onOpenDocs={() => setView('docs')}
+                onOpenFine={() => setView('fine')}
+              />
+            )}
+
+            {view === 'stats' && (
+              <StatsScreen streakDays={DEMO_USER.streakDays} points={points} />
+            )}
+
+            {view === 'profile' && (
+              <ProfileScreen
+                points={points}
+                streakDays={DEMO_USER.streakDays}
+                onNavigate={handleNavigate}
+                onReplayOnboarding={() => setShowOnboarding(true)}
+              />
+            )}
+
+            {view === 'fine' && (
+              <FinePaymentScreen
+                finePaid={finePaid}
+                onPayFine={() => setFinePaid(true)}
+                onBack={() => setView('home')}
+                onOpenAcademy={() => {
+                  setAcademyModuleId(null);
+                  setView('academy');
+                }}
+              />
+            )}
+
+            {view === 'docs' && <DocumentsScreen onBack={() => setView('home')} />}
+
+            {view === 'store' && (
+              <StoreScreen
+                points={points}
+                onRedeemPoints={handleRedeemPoints}
+                onBack={() => setView('home')}
+              />
+            )}
+
+            {view === 'academy' && (
+              <AcademyScreen
+                initialModuleId={academyModuleId}
+                completedQuizzes={completedQuizzes}
+                onCompleteModule={handleCompleteModule}
+                onBack={() => setView('home')}
+              />
+            )}
+
+            {isMainTab && <BottomNav activeTab={view} onSelectTab={handleNavigate} />}
+          </>
+        )}
+      </main>
+    </div>
+  );
+}
+
+export default App;
