@@ -1,239 +1,382 @@
 import React from 'react';
-import {
-  Bell,
-  ShieldCheck,
-  Flame,
-  FileText,
-  ShoppingBag,
-  GraduationCap,
-  ReceiptIndianRupee,
-  ChevronRight,
-  Sparkles,
-  CheckCircle2,
-} from 'lucide-react';
-import { ACTIVE_FINE, DEMO_USER, QUIZ_MODULES } from '../data/niyamData';
+import { assetUrl } from '../utils/assetUrl';
+import { StatusBar } from '../components/StatusBar';
 
 export function HomeScreen({
   points,
-  streakDays,
   finePaid,
-  completedQuizzes,
   onNavigate,
   onOpenQuizModule,
   onReplayOnboarding,
 }) {
-  const tierProgress = Math.min(100, Math.round((points / DEMO_USER.tierGoal) * 100));
-  const completedCount = Object.values(completedQuizzes).filter(Boolean).length;
-
   return (
-    <div className="flex-1 overflow-y-auto phone-scroll bg-[#F5F8FC] px-4 pt-2 pb-6 space-y-4">
-      {/* Top Greeting Bar */}
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-[12px] font-semibold text-[#64748B]">Good morning, Pune</p>
-          <h1 className="text-[22px] font-black text-[#0F172A] leading-tight">
-            {DEMO_USER.shortName} 👋
-          </h1>
-        </div>
-        <div className="flex items-center gap-2">
+    <div className="relative flex-1 overflow-y-auto phone-scroll bg-[#fafbfd] pb-[118px]">
+      {/* Signature Figma Background Glow */}
+      <div
+        className="absolute left-[-178px] top-[-12px] w-[645px] h-[440px] pointer-events-none select-none z-0"
+        aria-hidden="true"
+      >
+        <img
+          src={assetUrl('figma/9c16146d713e1bb6.svg')}
+          alt=""
+          className="w-full h-full object-cover"
+        />
+      </div>
+
+      {/* Top Status Bar */}
+      <StatusBar />
+
+      {/* Header (Greeting Pill + Actions) */}
+      <div className="relative z-10 flex items-center justify-between pl-[23px] pr-[22.6px] pt-[16px]">
+        <button
+          onClick={() => onNavigate('profile')}
+          className="bg-white flex items-center gap-[11px] pl-[7px] pr-[16px] py-[6.5px] rounded-[999px] shadow-[0_2px_10px_rgba(15,23,42,0.06)] cursor-pointer hover:bg-slate-50 transition"
+        >
+          <div className="bg-[#c7c7c7a8] overflow-hidden relative rounded-full size-[40px] shrink-0">
+            <img
+              src={assetUrl('figma/f44644abbc4590ac.png')}
+              alt="Ananya"
+              className="absolute inset-x-[6px] top-[3px] w-[28px] h-[42px] object-cover"
+            />
+          </div>
+          <span className="font-['Lato'] text-[14px] text-[#040507] whitespace-nowrap">
+            Hello, Ananya<strong className="font-bold text-[#04060a]">!</strong>
+          </span>
+          <img
+            src={assetUrl('figma/cca34ee144bc7622.svg')}
+            alt=""
+            className="w-[12px] h-[12px]"
+          />
+        </button>
+
+        <div className="flex items-center gap-[10.6px]">
           <button
             onClick={onReplayOnboarding}
-            className="px-2.5 py-1.5 rounded-full bg-white border border-slate-200 text-[11px] font-bold text-[#475569] hover:border-[#1677FF] hover:text-[#1677FF] transition cursor-pointer"
-          >
-            Tour
-          </button>
-          <button
             aria-label="Notifications"
-            className="relative w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-[#0F172A] hover:bg-slate-50 cursor-pointer"
+            className="w-[45.4px] h-[45.6px] rounded-full cursor-pointer active:scale-95 transition"
           >
-            <Bell className="w-[18px] h-[18px]" />
-            {!finePaid && (
-              <span className="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-[#DC2626]" />
-            )}
-          </button>
-        </div>
-      </div>
-
-      {/* Hero Safety & Points Card */}
-      <div className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-[#1677FF] via-[#0E63E5] to-[#0B46B0] text-white p-5 shadow-lg shadow-blue-500/20">
-        <div className="absolute -right-8 -top-10 w-36 h-36 rounded-full bg-white/10" />
-        <div className="absolute -right-4 bottom-0 w-24 h-24 rounded-full bg-white/5" />
-
-        <div className="relative flex items-start justify-between gap-3">
-          <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-sm text-[10.5px] font-bold tracking-wide mb-2">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>{DEMO_USER.tier} • Active Shield</span>
-            </div>
-            <div className="flex items-baseline gap-2">
-              <span className="font-display text-[42px] leading-none">{points}</span>
-              <span className="text-[13px] font-bold text-blue-100">pts</span>
-            </div>
-            <p className="text-[12px] text-blue-100 mt-1">
-              {DEMO_USER.vehicle} • {DEMO_USER.plate}
-            </p>
-          </div>
-          <button
-            onClick={() => onNavigate('streak')}
-            className="flex flex-col items-center justify-center px-3 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 transition cursor-pointer shrink-0"
-          >
-            <Flame className="w-5 h-5 text-[#FDE047]" />
-            <span className="text-[15px] font-black leading-tight mt-0.5">{streakDays}d</span>
-            <span className="text-[9.5px] text-blue-100 font-semibold">Streak</span>
-          </button>
-        </div>
-
-        <div className="relative mt-4 space-y-1.5">
-          <div className="flex justify-between text-[11px] font-semibold text-blue-100">
-            <span>Progress to Platinum ({DEMO_USER.tierGoal} pts)</span>
-            <span>{tierProgress}%</span>
-          </div>
-          <div className="h-2 rounded-full bg-white/20 overflow-hidden">
-            <div
-              className="h-full rounded-full bg-[#FDE047] transition-all duration-500"
-              style={{ width: `${tierProgress}%` }}
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* Active Fine Waiver Banner */}
-      <button
-        onClick={() => onNavigate('fine')}
-        className={`w-full text-left rounded-[22px] p-4 border transition active:scale-[0.99] cursor-pointer flex items-center gap-3.5 shadow-sm ${
-          finePaid
-            ? 'bg-[#ECFDF3] border-green-200'
-            : 'bg-white border-blue-100 hover:border-[#1677FF]'
-        }`}
-      >
-        <div
-          className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${
-            finePaid ? 'bg-[#16A34A] text-white' : 'bg-[#FFFBEB] text-[#D97706]'
-          }`}
-        >
-          {finePaid ? (
-            <CheckCircle2 className="w-6 h-6" />
-          ) : (
-            <ReceiptIndianRupee className="w-6 h-6" />
-          )}
-        </div>
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2">
-            <span
-              className={`text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${
-                finePaid ? 'bg-green-200/70 text-[#15803D]' : 'bg-amber-100 text-[#B45309]'
-              }`}
-            >
-              {finePaid ? 'Cleared' : '85% Waiver Ready'}
-            </span>
-          </div>
-          <p className="text-[14.5px] font-black text-[#0F172A] truncate mt-1">
-            {finePaid
-              ? `Challan ${ACTIVE_FINE.challanId} Paid`
-              : `₹${ACTIVE_FINE.originalAmount} Fine → Pay ₹${ACTIVE_FINE.coPayAmount}`}
-          </p>
-          <p className="text-[11.5px] text-[#64748B] truncate">
-            {finePaid
-              ? 'Receipt saved to your Documents Vault'
-              : `${ACTIVE_FINE.violation} • ${ACTIVE_FINE.partner}`}
-          </p>
-        </div>
-        <ChevronRight className="w-5 h-5 text-[#94A3B8] shrink-0" />
-      </button>
-
-      {/* Quick Actions 2x2 Grid */}
-      <section className="space-y-2.5">
-        <div className="flex items-center justify-between px-0.5">
-          <h2 className="text-[15px] font-black text-[#0F172A]">Quick Actions</h2>
-          <span className="text-[11px] font-semibold text-[#64748B]">All verified</span>
-        </div>
-        <div className="grid grid-cols-2 gap-3">
-          <button
-            onClick={() => onNavigate('docs')}
-            className="bg-white rounded-[20px] p-3.5 border border-slate-100 hover:border-[#1677FF] transition text-left shadow-sm cursor-pointer"
-          >
-            <div className="w-10 h-10 rounded-xl bg-[#EBF4FF] text-[#1677FF] flex items-center justify-center mb-2.5">
-              <FileText className="w-5 h-5" />
-            </div>
-            <p className="text-[14px] font-black text-[#0F172A]">Documents</p>
-            <p className="text-[11px] text-[#64748B] mt-0.5">RC, DL, INS & PUC</p>
-          </button>
-
-          <button
-            onClick={() => onNavigate('store')}
-            className="bg-white rounded-[20px] p-3.5 border border-slate-100 hover:border-[#1677FF] transition text-left shadow-sm cursor-pointer"
-          >
-            <div className="w-10 h-10 rounded-xl bg-[#FFF7ED] text-[#EA580C] flex items-center justify-center mb-2.5">
-              <ShoppingBag className="w-5 h-5" />
-            </div>
-            <p className="text-[14px] font-black text-[#0F172A]">Rewards Store</p>
-            <p className="text-[11px] text-[#64748B] mt-0.5">8 gear & perks</p>
-          </button>
-
-          <button
-            onClick={() => onNavigate('academy')}
-            className="bg-white rounded-[20px] p-3.5 border border-slate-100 hover:border-[#1677FF] transition text-left shadow-sm cursor-pointer"
-          >
-            <div className="w-10 h-10 rounded-xl bg-[#ECFDF3] text-[#16A34A] flex items-center justify-center mb-2.5">
-              <GraduationCap className="w-5 h-5" />
-            </div>
-            <p className="text-[14px] font-black text-[#0F172A]">Safety Academy</p>
-            <p className="text-[11px] text-[#64748B] mt-0.5">
-              {completedCount}/{QUIZ_MODULES.length} completed
-            </p>
-          </button>
-
-          <button
-            onClick={() => onNavigate('streak')}
-            className="bg-white rounded-[20px] p-3.5 border border-slate-100 hover:border-[#1677FF] transition text-left shadow-sm cursor-pointer"
-          >
-            <div className="w-10 h-10 rounded-xl bg-[#FEFCE8] text-[#CA8A04] flex items-center justify-center mb-2.5">
-              <Flame className="w-5 h-5" />
-            </div>
-            <p className="text-[14px] font-black text-[#0F172A]">Streaks & Score</p>
-            <p className="text-[11px] text-[#64748B] mt-0.5">{DEMO_USER.safetyScore}% Safety Score</p>
-          </button>
-        </div>
-      </section>
-
-      {/* Featured Academy Module */}
-      <section className="space-y-2.5">
-        <div className="flex items-center justify-between px-0.5">
-          <h2 className="text-[15px] font-black text-[#0F172A]">Recommended Lesson</h2>
-          <button
-            onClick={() => onNavigate('academy')}
-            className="text-[12px] font-bold text-[#1677FF] cursor-pointer"
-          >
-            View all
-          </button>
-        </div>
-        <button
-          onClick={() => onOpenQuizModule(QUIZ_MODULES[0].id)}
-          className="w-full text-left bg-white rounded-[22px] overflow-hidden border border-slate-100 hover:border-[#1677FF] transition shadow-sm cursor-pointer"
-        >
-          <div className="relative h-32 w-full bg-[#EBF4FF]">
             <img
-              src={QUIZ_MODULES[0].image}
-              alt={QUIZ_MODULES[0].title}
-              className="w-full h-full object-cover"
+              src={assetUrl('figma/be14911c23e14563.svg')}
+              alt=""
+              className="w-full h-full"
             />
-            <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/95 text-[#1677FF] text-[10px] font-black shadow-sm">
-              <Sparkles className="w-3 h-3" /> +{QUIZ_MODULES[0].points} pts
-            </span>
-          </div>
-          <div className="p-3.5 flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <p className="text-[14px] font-black text-[#0F172A] truncate">
-                {QUIZ_MODULES[0].title}
-              </p>
-              <p className="text-[11.5px] text-[#64748B] mt-0.5">{QUIZ_MODULES[0].duration}</p>
+          </button>
+          <button
+            onClick={() => onNavigate('profile')}
+            aria-label="More options"
+            className="w-[45.4px] h-[45.6px] rounded-full cursor-pointer active:scale-95 transition"
+          >
+            <img
+              src={assetUrl('figma/7880186789b29657.svg')}
+              alt=""
+              className="w-full h-full"
+            />
+          </button>
+        </div>
+      </div>
+
+      {/* Hero Headline */}
+      <div className="relative z-10 flex flex-col items-start pl-[33px] pr-[16px] pt-[24px]">
+        <p className="font-['Lato'] font-semibold text-[36px] leading-[1.15] text-white tracking-[-0.02em]">
+          Need help
+        </p>
+        <p className="font-['Lato'] text-[40px] leading-[1.1] text-white">
+          <span className="font-light">on the</span>{' '}
+          <span className="font-semibold">road today</span>
+          <span className="font-bold">?</span>
+        </p>
+      </div>
+
+      {/* Quick Toolbar */}
+      <div className="relative z-10 flex items-center justify-between pl-[33px] pr-[31.5px] pt-[26px]">
+        <button
+          onClick={() => onNavigate('scan')}
+          className="bg-white flex items-center gap-[9px] pl-[9px] pr-[16px] py-[5.5px] rounded-[30px] shadow-[0px_0px_4px_0px_#00000040] w-[109px] cursor-pointer active:scale-95 transition"
+        >
+          <span className="bg-[#228cff] rounded-full size-[35px] flex items-center justify-center shrink-0">
+            <img
+              src={assetUrl('figma/a7427bd93bd0dc94.svg')}
+              alt=""
+              className="w-[18px] h-[17px] -rotate-180 -scale-x-100"
+            />
+          </span>
+          <span className="font-['Lato'] font-medium text-[14px] text-[#475569]">Scan</span>
+        </button>
+
+        <div className="flex items-center gap-[8px]">
+          <button
+            onClick={() => onNavigate('fine')}
+            aria-label="Safety alert"
+            className="bg-white h-[38.3px] w-[39.2px] rounded-full shadow-[0px_0px_6px_0px_#00000040] flex items-center justify-center cursor-pointer active:scale-95 transition"
+          >
+            <img
+              src={assetUrl('figma/94f25a0d6ac3657b.svg')}
+              alt=""
+              className="w-[17.5px] h-[22px]"
+            />
+          </button>
+          <button
+            onClick={() => onNavigate('stats')}
+            aria-label="Eco status"
+            className="h-[38.3px] w-[39.2px] rounded-full flex items-center justify-center cursor-pointer active:scale-95 transition"
+          >
+            <img
+              src={assetUrl('figma/e98d779e457f34d4.svg')}
+              alt=""
+              className="w-[51px] h-[51px] max-w-none"
+            />
+          </button>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="relative z-10 flex flex-col gap-[22px] pt-[15px] px-[17px]">
+        {/* Safety Score Card */}
+        <button
+          onClick={() => onNavigate('stats')}
+          className="w-full text-left border border-[#ffffff29] flex items-center justify-between pl-[20px] pr-[14px] py-[18px] h-[151px] rounded-[26px] shadow-[0px_8px_18px_-2px_#1770e54d] cursor-pointer active:scale-[0.99] transition"
+          style={{
+            backgroundImage:
+              'linear-gradient(145.1deg, rgb(56, 156, 255) 0%, rgb(23, 112, 229) 74.07%)',
+          }}
+        >
+          <div className="flex flex-col gap-[6px] w-[205px]">
+            <p className="font-['Lato'] font-bold text-[10px] tracking-[0.05em] text-[#dfecfff2]">
+              MONTHLY SAFETY SCORE
+            </p>
+            <div className="flex items-center gap-[10px]">
+              <div className="flex items-end gap-px font-['Lato'] font-bold">
+                <span className="text-[48px] leading-[46px] text-white">95</span>
+                <span className="text-[22px] leading-[30px] text-[#dfecff]">%</span>
+              </div>
+              <span className="bg-[#ffffff2e] px-[8px] py-[4px] rounded-full font-['Lato'] font-bold text-[10.5px] text-white">
+                ↑ +4%
+              </span>
             </div>
-            <div className="w-9 h-9 rounded-full bg-[#1677FF] text-white flex items-center justify-center shrink-0">
-              <ChevronRight className="w-4 h-4" />
+            <div className="bg-[#ffffff3d] h-[6px] rounded-full w-[194px] relative overflow-hidden">
+              <div className="bg-white h-[5px] rounded-full absolute left-0 top-[0.5px] w-[186px]" />
+            </div>
+            <div className="flex items-center justify-between w-[194px] pt-[2px]">
+              <span className="font-['Lato'] font-semibold text-[11px] text-[#fffffff0]">
+                {finePaid ? 'Challan Cleared ✓' : '₹850 Waiver Active'}
+              </span>
+              <span className="font-['Lato'] font-bold text-[10.5px] text-[#dfecff]">
+                Stats →
+              </span>
             </div>
           </div>
         </button>
-      </section>
+
+        {/* Quick Actions Row */}
+        <div className="flex gap-[12px] items-start w-full">
+          <button
+            onClick={() => onNavigate('store')}
+            className="bg-white flex gap-[10px] h-[57px] items-center justify-center px-[14px] rounded-[29px] shadow-[0px_0px_4px_0px_#00000040] w-[178px] cursor-pointer active:scale-[0.98] transition shrink-0"
+          >
+            <img
+              src={assetUrl('figma/2103db85cbaf85e0.svg')}
+              alt=""
+              className="w-[22px] h-[23px]"
+            />
+            <span className="font-['Lato'] font-medium text-[16px] text-[#475569] whitespace-nowrap">
+              Rewards Store
+            </span>
+          </button>
+
+          <button
+            onClick={() => onNavigate('docs')}
+            className="bg-white flex flex-1 gap-[10px] h-[58px] items-center justify-center px-[14px] rounded-[29px] shadow-[0px_0px_4px_0px_#00000040] cursor-pointer active:scale-[0.98] transition"
+          >
+            <img
+              src={assetUrl('figma/0c3c74cb9bc69428.svg')}
+              alt=""
+              className="w-[19px] h-[24px]"
+            />
+            <span className="font-['Lato'] font-medium text-[16px] text-[#475569] whitespace-nowrap">
+              Documents
+            </span>
+          </button>
+        </div>
+
+        {/* Daily Quizlet Lessons Card */}
+        <div className="bg-white flex flex-col gap-[12px] px-[13px] py-[14px] rounded-[22px] shadow-[0px_0px_4.3px_0px_#00000040] w-full">
+          <div className="flex items-center justify-between pl-[8px] pr-[2px]">
+            <p className="font-['Lato'] font-semibold text-[14px] text-[#4a4f57]">
+              Daily Quizlet Lessons
+            </p>
+            <span className="bg-[#eff6ff] px-[12px] py-[4px] rounded-[10px] font-['Lato'] font-bold text-[9px] text-[#2563eb]">
+              DAILY BITE
+            </span>
+          </div>
+
+          {[
+            { id: 'roundabout', title: 'Lane Etiquette', sub: 'Roundabout Rules (1m)' },
+            { id: 'helmet-safety', title: 'Helmet Safety', sub: 'BIS Strap Check (1m)' },
+          ].map((lesson) => (
+            <button
+              key={lesson.id}
+              onClick={() => onOpenQuizModule(lesson.id)}
+              className="flex gap-[12px] items-center w-full text-left cursor-pointer group"
+            >
+              <div className="bg-[#e2e8f0] flex h-[44.5px] w-[68px] items-center justify-center rounded-[9.5px] shrink-0">
+                <img
+                  src={assetUrl('figma/2a99c775d3d9c53e.svg')}
+                  alt=""
+                  className="w-[19.4px] h-[17.8px]"
+                />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-['Lato'] font-bold text-[16px] text-[#1e293b] leading-tight truncate">
+                  {lesson.title}
+                </p>
+                <p className="font-['Lato'] text-[10px] text-[#64748b] truncate mt-[2px]">
+                  {lesson.sub}
+                </p>
+              </div>
+              <span className="bg-[#228cff] group-hover:bg-[#1770e5] transition h-[32.5px] px-[12px] rounded-[12px] flex items-center justify-center font-['Lato'] font-bold text-[11px] text-white shrink-0 w-[105.8px]">
+                Play (+10 pts)
+              </span>
+            </button>
+          ))}
+        </div>
+
+        {/* Redeem With Your Points Card */}
+        <div
+          onClick={() => onNavigate('store')}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => e.key === 'Enter' && onNavigate('store')}
+          className="bg-white border border-[#e2e8f0] flex flex-col gap-[11px] p-[14px] rounded-[22px] shadow-[0px_2px_10px_0px_#0000000d] w-full cursor-pointer"
+        >
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="font-['Lato'] font-bold text-[14px] text-[#1e293b]">
+                Redeem With Your Points
+              </p>
+              <p className="font-['Lato'] font-medium text-[10.5px] text-[#64748b]">
+                {points} pts available (Gold Tier)
+              </p>
+            </div>
+            <span className="font-['Lato'] font-bold text-[11.5px] text-[#228cff]">Store →</span>
+          </div>
+
+          <div className="flex gap-[10px] w-full">
+            <div className="bg-[#f8fafc] border border-[#e2e8f0] flex-1 flex flex-col gap-[6px] p-[7px] pb-[8px] rounded-[14px]">
+              <img
+                src={assetUrl('figma/14b22bd24facf650.png')}
+                alt="IoT Smart Helmet"
+                className="h-[82px] w-full object-cover rounded-[10px]"
+              />
+              <p className="font-['Lato'] font-bold text-[11.5px] text-[#1e293b] truncate">
+                IoT Smart Helmet
+              </p>
+              <div className="flex items-center justify-between">
+                <span className="font-['Lato'] font-bold text-[11px] text-[#2563eb]">450 pts</span>
+                <span className="bg-[#eff6ff] px-[6px] py-[2px] rounded-[6px] font-['Lato'] font-bold text-[8.5px] text-[#228cff]">
+                  40% OFF
+                </span>
+              </div>
+            </div>
+
+            <div className="bg-[#f8fafc] border border-[#e2e8f0] flex-1 flex flex-col gap-[6px] p-[7px] pb-[8px] rounded-[14px]">
+              <img
+                src={assetUrl('figma/ccdf7b9d7123bd78.png')}
+                alt="Riding Gloves"
+                className="h-[82px] w-full object-cover rounded-[10px]"
+              />
+              <p className="font-['Lato'] font-bold text-[11.5px] text-[#1e293b] truncate">
+                Riding Gloves
+              </p>
+              <div className="flex items-center justify-between">
+                <span className="font-['Lato'] font-bold text-[11px] text-[#2563eb]">300 pts</span>
+                <span className="bg-[#eff6ff] px-[6px] py-[2px] rounded-[6px] font-['Lato'] font-bold text-[8.5px] text-[#228cff]">
+                  ₹400 OFF
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Recent Safety Activity */}
+        <div className="bg-white border border-[#e2e8f0] flex flex-col gap-[11px] p-[15px] rounded-[22px] shadow-[0px_2px_10px_0px_#0000000d] w-full">
+          <div className="flex items-center justify-between">
+            <p className="font-['Lato'] font-bold text-[14px] text-[#1e293b]">
+              Recent Safety Activity
+            </p>
+            <button
+              onClick={() => onNavigate('stats')}
+              className="font-['Lato'] font-bold text-[11px] text-[#228cff] cursor-pointer"
+            >
+              All →
+            </button>
+          </div>
+
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="font-['Lato'] font-bold text-[12px] text-[#1e293b]">
+                Morning Ride&nbsp;&nbsp;&nbsp;7.1 km
+              </p>
+              <p className="font-['Lato'] text-[10.5px] text-[#64748b]">Sun, 16 Aug MIT Gate</p>
+            </div>
+            <span className="bg-[#ecfdf5] px-[9px] py-[4px] rounded-full font-['Lato'] font-bold text-[9.5px] text-[#10b981]">
+              100% Safe
+            </span>
+          </div>
+
+          <div className="bg-[#f1f5f9] h-px w-full" />
+
+          <button
+            onClick={() => onOpenQuizModule('helmet-safety')}
+            className="flex items-center justify-between w-full text-left cursor-pointer"
+          >
+            <div>
+              <p className="font-['Lato'] font-bold text-[12px] text-[#1e293b]">
+                Helmet Safety Quiz
+              </p>
+              <p className="font-['Lato'] text-[10.5px] text-[#64748b]">Passed in 1 min</p>
+            </div>
+            <span className="bg-[#eff6ff] px-[9px] py-[4px] rounded-full font-['Lato'] font-bold text-[9.5px] text-[#228cff]">
+              +10 pts
+            </span>
+          </button>
+
+          <div className="bg-[#f1f5f9] h-px w-full" />
+
+          <button
+            onClick={() => onNavigate('fine')}
+            className="flex items-center justify-between w-full text-left cursor-pointer"
+          >
+            <div>
+              <p className="font-['Lato'] font-bold text-[12px] text-[#1e293b]">
+                Acko Waiver Escrow
+              </p>
+              <p className="font-['Lato'] text-[10.5px] text-[#64748b]">95% safety score active</p>
+            </div>
+            <span className="bg-[#eef2ff] px-[9px] py-[4px] rounded-full font-['Lato'] font-bold text-[9.5px] text-[#2563eb]">
+              ₹850 Ready
+            </span>
+          </button>
+        </div>
+
+        {/* Daily Rights Tip Callout */}
+        <div className="bg-[#eff6ff] border border-[#bfdbfe] flex gap-[11px] items-center px-[14px] py-[12px] rounded-[16px] w-full">
+          <div className="bg-white flex items-center justify-center rounded-[10px] size-[32px] shrink-0">
+            <img
+              src={assetUrl('figma/d6743646cb8cfe31.svg')}
+              alt=""
+              className="w-[16px] h-[16px]"
+            />
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="font-['Lato'] font-bold text-[11.5px] text-[#1e3a8a]">
+              Know Your Rights: MV Act Rule 139
+            </p>
+            <p className="font-['Lato'] text-[10.5px] text-[#2563eb] leading-snug">
+              DigiLocker RC & DL are legally valid nationwide — no physical paper copies required.
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

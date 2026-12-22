@@ -131,11 +131,9 @@ export function App() {
 
       {/* Mobile App Frame (402×874 on desktop, full screen on phones) */}
       <main
-        className={`phone-frame relative overflow-hidden flex flex-col ${
-          statusDark ? 'bg-[#0F172A]' : 'bg-[#F5F8FC]'
-        }`}
+        className={`phone-frame relative overflow-hidden flex flex-col bg-[#fafbfd]`}
       >
-        <StatusBar dark={statusDark} />
+        {!isMainTab && !showOnboarding && <StatusBar dark />}
 
         {showOnboarding ? (
           <OnboardingScreen
@@ -165,11 +163,17 @@ export function App() {
               <ScanScreen
                 onOpenDocs={() => setView('docs')}
                 onOpenFine={() => setView('fine')}
+                onBack={() => setView('home')}
               />
             )}
 
             {view === 'stats' && (
-              <StatsScreen streakDays={DEMO_USER.streakDays} points={points} />
+              <StatsScreen
+                streakDays={DEMO_USER.streakDays}
+                points={points}
+                onBack={() => setView('home')}
+                onNavigate={handleNavigate}
+              />
             )}
 
             {view === 'profile' && (
@@ -179,6 +183,7 @@ export function App() {
                 onNavigate={handleNavigate}
                 onReplayOnboarding={() => setShowOnboarding(true)}
                 onResetDemo={handleResetDemo}
+                onBack={() => setView('home')}
               />
             )}
 

@@ -1,32 +1,31 @@
 import React from 'react';
-import { Signal, Wifi, Battery } from 'lucide-react';
+import { assetUrl } from '../utils/assetUrl';
 
 export function StatusBar({ dark = false }) {
-  const color = dark ? 'text-white' : 'text-[#0F172A]';
   return (
     <div
-      className={`flex items-center justify-between px-6 pt-3 pb-2 shrink-0 select-none ${color}`}
+      className={`flex items-center justify-between pl-[25px] pr-[30px] pt-[19px] pb-[6px] shrink-0 select-none relative z-20 ${
+        dark ? 'text-[#0F172A]' : 'text-white'
+      }`}
       aria-hidden="true"
     >
-      <span className="font-inter text-[13px] font-semibold tracking-tight">9:41</span>
-      <div className="hidden sm:block w-[92px] h-[26px] rounded-full bg-[#0F172A]" />
-      <div className="flex items-center gap-1.5">
-        <Signal className="w-3.5 h-3.5" strokeWidth={2.2} />
-        <Wifi className="w-3.5 h-3.5" strokeWidth={2.2} />
-        <Battery className="w-4 h-4" strokeWidth={2.2} />
-      </div>
+      <span className="font-['Lato'] font-bold text-[15px] leading-none">11:22</span>
+      <img
+        alt=""
+        src={assetUrl('figma/294055096f17c03b.svg')}
+        className={`w-[56.694px] h-[11.392px] ${dark ? 'invert' : ''}`}
+      />
     </div>
   );
 }
 
-export function HomeIndicator({ light = false }) {
+export function HomeIndicator() {
   return (
-    <div className="flex justify-center py-2 shrink-0 pointer-events-none" aria-hidden="true">
-      <div
-        className={`w-[128px] h-[5px] rounded-full ${
-          light ? 'bg-white/60' : 'bg-[#0F172A]/20'
-        }`}
-      />
+    <div
+      className="flex justify-center pt-[6px] pb-[8px] shrink-0 pointer-events-none relative z-20"
+      aria-hidden="true"
+    >
+      <div className="w-[144.3px] h-[5.2px] rounded-[100px] bg-[#111827]" />
     </div>
   );
 }

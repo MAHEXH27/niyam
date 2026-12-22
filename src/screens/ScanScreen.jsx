@@ -1,79 +1,113 @@
 import React, { useState } from 'react';
-import { QrCode, ShieldCheck, CheckCircle2, FileText } from 'lucide-react';
-import { DEMO_USER } from '../data/niyamData';
+import { assetUrl } from '../utils/assetUrl';
+import { StatusBar } from '../components/StatusBar';
 
-export function ScanScreen({ onOpenDocs, onOpenFine }) {
-  const [scanned, setScanned] = useState(false);
+export function ScanScreen({ onOpenFine, onBack }) {
+  const [challanNo, setChallanNo] = useState('');
+  const [flashOn, setFlashOn] = useState(false);
 
   return (
-    <div className="flex-1 overflow-y-auto phone-scroll bg-[#0F172A] text-white px-5 py-4 flex flex-col justify-between">
-      <div className="space-y-1 text-center">
-        <p className="text-[11px] font-bold uppercase tracking-widest text-[#60A5FA]">
-          Quick Roadside Check
-        </p>
-        <h1 className="text-[22px] font-black">Scan Challan or Parking QR</h1>
-        <p className="text-[12.5px] text-slate-300">
-          Align a PMC parking QR, traffic notice, or BIS helmet tag inside the frame.
-        </p>
+    <div className="relative flex-1 flex flex-col items-center overflow-hidden bg-white">
+      {/* Background Blue Glow */}
+      <div
+        className="absolute left-[-42px] top-[-10px] w-[480px] h-[510px] pointer-events-none select-none z-0"
+        aria-hidden="true"
+      >
+        <img
+          src={assetUrl('figma/bae88ec7cba335cd.svg')}
+          alt=""
+          className="w-full h-full object-cover"
+        />
       </div>
 
-      {/* Simulated Scanner Frame */}
-      <div className="my-6 flex flex-col items-center">
-        <div className="relative w-60 h-60 rounded-[32px] bg-slate-800/80 border-2 border-dashed border-[#60A5FA]/70 flex items-center justify-center overflow-hidden">
-          <div className="absolute top-3 left-3 w-7 h-7 border-t-4 border-l-4 border-[#60A5FA] rounded-tl-xl" />
-          <div className="absolute top-3 right-3 w-7 h-7 border-t-4 border-r-4 border-[#60A5FA] rounded-tr-xl" />
-          <div className="absolute bottom-3 left-3 w-7 h-7 border-b-4 border-l-4 border-[#60A5FA] rounded-bl-xl" />
-          <div className="absolute bottom-3 right-3 w-7 h-7 border-b-4 border-r-4 border-[#60A5FA] rounded-br-xl" />
+      {/* Top Status Bar */}
+      <div className="w-full">
+        <StatusBar />
+      </div>
 
-          {scanned ? (
-            <div className="text-center px-4 space-y-2">
-              <CheckCircle2 className="w-12 h-12 mx-auto text-[#4ADE80]" />
-              <p className="text-[14px] font-black text-white">Verified Helmet Tag</p>
-              <p className="text-[11px] text-slate-300">BIS IS 4151:2015 • Authentic</p>
-            </div>
-          ) : (
-            <div className="text-center space-y-2 text-slate-300">
-              <QrCode className="w-16 h-16 mx-auto text-[#93C5FD]" strokeWidth={1.5} />
-              <p className="text-[11.5px] font-semibold">Camera preview simulated in web demo</p>
-            </div>
-          )}
-        </div>
-
+      {/* Header */}
+      <div className="relative z-10 flex items-center justify-between pt-[14px] px-[25px] w-full">
         <button
-          onClick={() => setScanned((v) => !v)}
-          className="mt-5 px-6 py-2.5 rounded-full bg-[#1677FF] hover:bg-[#0B57D0] text-white font-bold text-[13.5px] transition cursor-pointer"
+          onClick={onBack}
+          aria-label="Go back"
+          className="bg-[#f2f5fd] border border-[#bdc6d8] flex h-[45.6px] w-[45.4px] items-center justify-center rounded-full cursor-pointer active:scale-95 transition"
         >
-          {scanned ? 'Scan Another Tag' : 'Simulate Helmet QR Scan'}
+          <span className="font-['Inter'] text-[20px] text-[#475569] leading-none">←</span>
+        </button>
+        <p className="font-['Lato'] font-bold text-[18px] text-white">Scan Challan</p>
+        <button
+          aria-label="More options"
+          className="h-[45.6px] w-[45.4px] rounded-full cursor-pointer active:scale-95 transition"
+        >
+          <img src={assetUrl('figma/7880186789b29657.svg')} alt="" className="w-full h-full" />
         </button>
       </div>
 
-      <div className="space-y-2.5">
-        <button
-          onClick={onOpenDocs}
-          className="w-full p-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 flex items-center gap-3 text-left transition cursor-pointer"
-        >
-          <div className="w-10 h-10 rounded-xl bg-[#1677FF] flex items-center justify-center shrink-0">
-            <FileText className="w-5 h-5" />
-          </div>
-          <div className="min-w-0">
-            <p className="text-[13.5px] font-bold">Show Officer Digital Pack</p>
-            <p className="text-[11px] text-slate-300">RC, DL, Insurance & PUC for {DEMO_USER.plate}</p>
-          </div>
-        </button>
+      {/* Scanner Content */}
+      <div className="relative z-10 flex flex-col gap-[14px] items-center pt-[42px] px-[34px] w-full">
+        <p className="font-['Lato'] font-bold text-[20px] text-white text-center">
+          Scanning..
+        </p>
 
+        {/* QR Viewfinder matching Figma exactly */}
         <button
           onClick={onOpenFine}
-          className="w-full p-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 flex items-center gap-3 text-left transition cursor-pointer"
+          aria-label="Open scanned challan"
+          className="relative h-[335px] w-[334px] cursor-pointer active:scale-[0.99] transition"
         >
-          <div className="w-10 h-10 rounded-xl bg-[#16A34A] flex items-center justify-center shrink-0">
-            <ShieldCheck className="w-5 h-5" />
-          </div>
-          <div className="min-w-0">
-            <p className="text-[13.5px] font-bold">Check e-Challan Waiver Eligibility</p>
-            <p className="text-[11px] text-slate-300">Acko Safe-Rider Shield active</p>
-          </div>
+          <img
+            src={assetUrl('figma/4d03c263a5bcaab8.png')}
+            alt="QR Challan Preview"
+            className="absolute left-[33px] top-[24px] w-[275px] h-[290px] object-cover"
+          />
+          {/* Blue scan glow overlay */}
+          <div className="absolute bg-gradient-to-b from-[#228cff82] to-white/95 h-[165px] left-[17px] top-[162px] w-[305px]" />
+          {/* Scan line */}
+          <img
+            src={assetUrl('figma/0ca84bfe0f18605c.svg')}
+            alt=""
+            className="absolute inset-x-0 top-[158px] w-full"
+          />
+          {/* Blue Corner Brackets */}
+          <img
+            src={assetUrl('figma/dbd28f95c2093559.svg')}
+            alt=""
+            className="absolute inset-0 w-full h-full object-contain pointer-events-none"
+          />
         </button>
+
+        {/* Manual Challan Input */}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            onOpenFine();
+          }}
+          className="bg-[#f8fafc] border border-[#e2e8f0] flex gap-[14px] h-[50px] items-center pl-[22px] pr-[18px] rounded-[999px] w-[321px]"
+        >
+          <img
+            src={assetUrl('figma/ff8cd28a01955337.svg')}
+            alt=""
+            className="w-[16px] h-[12px] shrink-0"
+          />
+          <input
+            value={challanNo}
+            onChange={(e) => setChallanNo(e.target.value)}
+            placeholder="Type Challan Number manually"
+            className="flex-1 bg-transparent outline-none font-['Lato'] font-bold text-[13px] text-[#0f172a] placeholder:text-[#64748b]"
+          />
+        </form>
       </div>
+
+      {/* Flashlight Button */}
+      <button
+        onClick={() => setFlashOn((v) => !v)}
+        aria-label="Toggle flashlight"
+        className={`relative z-10 mt-[24px] h-[45.6px] w-[45.4px] rounded-full transition cursor-pointer ${
+          flashOn ? 'ring-4 ring-[#228cff]/40' : ''
+        }`}
+      >
+        <img src={assetUrl('figma/37d68819a3187d7a.svg')} alt="" className="w-full h-full" />
+      </button>
     </div>
   );
 }
