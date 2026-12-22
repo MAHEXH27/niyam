@@ -116,8 +116,8 @@ export function HomeScreen({
             />
           </button>
           <button
-            onClick={() => onNavigate('stats')}
-            aria-label="Eco status"
+            onClick={() => onNavigate('streak')}
+            aria-label="Streak and analytics"
             className="h-[38.3px] w-[39.2px] rounded-full flex items-center justify-center cursor-pointer active:scale-95 transition"
           >
             <img

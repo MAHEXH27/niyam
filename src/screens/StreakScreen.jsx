@@ -102,11 +102,20 @@ export function StreakScreen({ points, streakDays, onBack, onOpenQuizModule }) {
             {/* 12 Days Streak Hero Card (43:4853) */}
             <div className="bg-white rounded-[24px] p-[18px] shadow-[0_2px_10px_rgba(0,0,0,0.06)] border border-[#e2e8f0] space-y-[20px]">
               <div className="flex items-center gap-[16px]">
-                <div className="w-[96px] h-[96px] rounded-[24px] bg-[#f59e0b] flex items-center justify-center shadow-[0_8px_20px_rgba(245,158,11,0.35)] shrink-0">
-                  <Flame className="w-[56px] h-[56px] text-white fill-[#fde047]" strokeWidth={1.8} />
+                <div className="relative w-[96px] h-[96px] shrink-0">
+                  <img
+                    src={assetUrl('figma/9803221af6b3961f.svg')}
+                    alt=""
+                    className="w-full h-full"
+                  />
+                  <img
+                    src={assetUrl('figma/9ba98cd0b9a37871.svg')}
+                    alt="Streak flame"
+                    className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[58px] h-[64px] object-contain"
+                  />
                 </div>
                 <div className="font-['Lato'] space-y-[4px]">
-                  <p className="text-[28px] font-normal text-[#f59e0b] leading-tight">
+                  <p className="text-[28px] font-semibold text-[#ffa002] leading-tight">
                     {streakDays} days streak
                   </p>
                   <p className="text-[12.5px] text-[#64748b]">You&apos;re doing great, Ananya!</p>
