@@ -30,6 +30,7 @@ import {
   ShareOptionsSheet,
   DigiLockerWalletSheet,
 } from './screens/DocumentSubScreens';
+import { StreakScreen } from './screens/StreakScreen';
 
 const STORAGE_KEY = 'niyam_app_state_v1';
 
@@ -107,14 +108,15 @@ export function App() {
       return;
     }
     if (target === 'streak') {
-      setView('stats');
+      setView('streak');
       return;
     }
     setView(target);
   };
 
   const isMainTab = ['home', 'scan', 'stats', 'profile'].includes(view);
-  const isBlueShellView = view.startsWith('profile-') || view === 'docs';
+  const isBlueShellView =
+    view.startsWith('profile-') || view === 'docs' || view === 'streak' || view === 'fine';
   const statusDark = view === 'scan' && !showOnboarding;
 
   return (
@@ -188,6 +190,18 @@ export function App() {
                 onOpenDocs={() => setView('docs')}
                 onOpenFine={() => setView('fine')}
                 onBack={() => setView('home')}
+              />
+            )}
+
+            {view === 'streak' && (
+              <StreakScreen
+                points={points}
+                streakDays={DEMO_USER.streakDays}
+                onBack={() => setView('home')}
+                onOpenQuizModule={(id) => {
+                  setAcademyModuleId(id);
+                  setView('academy');
+                }}
               />
             )}
 
