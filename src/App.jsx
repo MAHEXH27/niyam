@@ -116,7 +116,11 @@ export function App() {
 
   const isMainTab = ['home', 'scan', 'stats', 'profile'].includes(view);
   const isBlueShellView =
-    view.startsWith('profile-') || view === 'docs' || view === 'streak' || view === 'fine';
+    view.startsWith('profile-') ||
+    view === 'docs' ||
+    view === 'streak' ||
+    view === 'fine' ||
+    view === 'store';
   const statusDark = view === 'scan' && !showOnboarding;
 
   return (
@@ -310,6 +314,10 @@ export function App() {
                 points={points}
                 onRedeemPoints={handleRedeemPoints}
                 onBack={() => setView('home')}
+                onOpenQuiz={() => {
+                  setAcademyModuleId(null);
+                  setView('academy');
+                }}
               />
             )}
 
