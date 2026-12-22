@@ -4,7 +4,7 @@ import { assetUrl } from '../utils/assetUrl';
 export function StatusBar({ dark = false }) {
   return (
     <div
-      className={`flex items-center justify-between pl-[25px] pr-[30px] pt-[19px] pb-[6px] shrink-0 select-none relative z-20 ${
+      className={`flex items-center justify-between pl-[34px] pr-[30px] pt-[19px] pb-[8px] shrink-0 select-none relative z-20 ${
         dark ? 'text-[#0F172A]' : 'text-white'
       }`}
       aria-hidden="true"

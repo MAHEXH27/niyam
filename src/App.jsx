@@ -3,6 +3,7 @@ import { ShieldCheck } from 'lucide-react';
 import { DEMO_USER, QUIZ_MODULES } from './data/niyamData';
 import { StatusBar } from './components/StatusBar';
 import { BottomNav } from './components/BottomNav';
+import { IPhoneFrame } from './components/IPhoneFrame';
 import { OnboardingScreen } from './screens/OnboardingScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { ScanScreen } from './screens/ScanScreen';
@@ -129,10 +130,8 @@ export function App() {
         </p>
       </aside>
 
-      {/* Mobile App Frame (402×874 on desktop, full screen on phones) */}
-      <main
-        className={`phone-frame relative overflow-hidden flex flex-col bg-[#fafbfd]`}
-      >
+      {/* Mobile App Frame (Realistic Titanium iPhone on desktop, full screen on phones) */}
+      <IPhoneFrame>
         {!isMainTab && !showOnboarding && <StatusBar dark />}
 
         {showOnboarding ? (
@@ -221,7 +220,7 @@ export function App() {
             {isMainTab && <BottomNav activeTab={view} onSelectTab={handleNavigate} />}
           </>
         )}
-      </main>
+      </IPhoneFrame>
     </div>
   );
 }
