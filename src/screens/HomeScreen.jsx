@@ -132,15 +132,18 @@ export function HomeScreen({
       {/* Main Content */}
       <div className="relative z-10 flex flex-col gap-[22px] pt-[15px] px-[17px]">
         {/* Safety Score Card */}
-        <button
+        <div
           onClick={() => onNavigate('stats')}
-          className="w-full text-left border border-[#ffffff29] flex items-center justify-between pl-[20px] pr-[14px] py-[18px] h-[151px] rounded-[26px] shadow-[0px_8px_18px_-2px_#1770e54d] cursor-pointer active:scale-[0.99] transition"
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => e.key === 'Enter' && onNavigate('stats')}
+          className="relative w-full text-left border border-[#ffffff29] flex items-center justify-between pl-[20px] pr-[12px] py-[14px] h-[151px] rounded-[26px] shadow-[0px_8px_18px_-2px_#1770e54d] cursor-pointer active:scale-[0.99] transition"
           style={{
             backgroundImage:
               'linear-gradient(145.1deg, rgb(56, 156, 255) 0%, rgb(23, 112, 229) 74.07%)',
           }}
         >
-          <div className="flex flex-col gap-[6px] w-[205px]">
+          <div className="flex flex-col gap-[6px] w-[198px]">
             <p className="font-['Lato'] font-bold text-[10px] tracking-[0.05em] text-[#dfecfff2]">
               MONTHLY SAFETY SCORE
             </p>
@@ -165,7 +168,34 @@ export function HomeScreen({
               </span>
             </div>
           </div>
-        </button>
+
+          {/* Exact Figma Streak Badge / 12 Days (65:1984) */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onNavigate('streak');
+            }}
+            aria-label="Open 12 Days Streak"
+            className="relative w-[119px] h-[121px] shrink-0 cursor-pointer active:scale-95 transition"
+          >
+            <img
+              src={assetUrl('figma/634a19ee6d6f176a.svg')}
+              alt=""
+              className="w-full h-full object-contain"
+            />
+            <div className="absolute inset-0 flex flex-col items-center justify-center pt-[6px]">
+              <img
+                src={assetUrl('figma/a1867ab31da92dbb.svg')}
+                alt="Streak flame"
+                className="w-[66px] h-[74px] object-contain"
+              />
+              <span className="font-['Lato'] font-bold text-[16px] leading-tight text-white mt-[2px]">
+                12 Days
+              </span>
+            </div>
+          </button>
+        </div>
 
         {/* Quick Actions Row */}
         <div className="flex gap-[12px] items-start w-full">
