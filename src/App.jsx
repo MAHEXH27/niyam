@@ -28,6 +28,7 @@ import {
   PucCertificateScreen,
   SyncDocumentSheet,
   ShareOptionsSheet,
+  DigiLockerWalletSheet,
 } from './screens/DocumentSubScreens';
 
 const STORAGE_KEY = 'niyam_app_state_v1';
@@ -63,6 +64,7 @@ export function App() {
   const [academyModuleId, setAcademyModuleId] = useState(null);
   const [showSyncSheet, setShowSyncSheet] = useState(false);
   const [showShareSheet, setShowShareSheet] = useState(false);
+  const [showWalletSheet, setShowWalletSheet] = useState(false);
 
   useEffect(() => {
     try {
@@ -100,6 +102,10 @@ export function App() {
 
   const handleNavigate = (target) => {
     if (target === 'academy') setAcademyModuleId(null);
+    if (target === 'docs' && view === 'home') {
+      setShowWalletSheet(true);
+      return;
+    }
     if (target === 'streak') {
       setView('stats');
       return;
@@ -303,6 +309,40 @@ export function App() {
             )}
 
             {isMainTab && <BottomNav activeTab={view} onSelectTab={handleNavigate} />}
+
+            {showWalletSheet && (
+              <DigiLockerWalletSheet
+                onClose={() => setShowWalletSheet(false)}
+                onOpenDL={() => {
+                  setShowWalletSheet(false);
+                  setView('profile-dl');
+                }}
+                onOpenRC={() => {
+                  setShowWalletSheet(false);
+                  setView('profile-rc');
+                }}
+                onOpenInsurance={() => {
+                  setShowWalletSheet(false);
+                  setView('profile-insurance');
+                }}
+                onOpenPUC={() => {
+                  setShowWalletSheet(false);
+                  setView('profile-puc');
+                }}
+                onOpenAllDocs={() => {
+                  setShowWalletSheet(false);
+                  setView('docs');
+                }}
+                onOpenQuickPass={() => {
+                  setShowWalletSheet(false);
+                  setView('profile-pass');
+                }}
+                onOpenSync={() => {
+                  setShowWalletSheet(false);
+                  setShowSyncSheet(true);
+                }}
+              />
+            )}
 
             {showSyncSheet && <SyncDocumentSheet onClose={() => setShowSyncSheet(false)} />}
             {showShareSheet && (

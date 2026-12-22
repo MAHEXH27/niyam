@@ -13,6 +13,7 @@ import {
   Trash2,
   AlertTriangle,
   ChevronRight,
+  Bike,
 } from 'lucide-react';
 import { BlueScreenShell, IndiaFlag } from '../components/BlueScreenShell';
 import { assetUrl } from '../utils/assetUrl';
@@ -429,6 +430,179 @@ export function ShareOptionsSheet({ docLabel = 'Driving License (DL) - MH12 2024
           className="w-full h-[44px] rounded-[999px] bg-[#eff6ff] border border-[#bfdbfe] text-[#2563eb] font-['Lato'] font-bold text-[13px] cursor-pointer"
         >
           Cancel
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* 4. DigiLocker Wallet Bottom Sheet (36:4438) — slides over Home */
+export function DigiLockerWalletSheet({
+  onClose,
+  onOpenDL,
+  onOpenRC,
+  onOpenInsurance,
+  onOpenPUC,
+  onOpenAllDocs,
+  onOpenQuickPass,
+  onOpenSync,
+}) {
+  return (
+    <div
+      className="absolute inset-0 bg-[#0f172a]/25 backdrop-blur-[1px] z-40 flex items-end"
+      onClick={onClose}
+    >
+      <div
+        className="w-full bg-white rounded-t-[30px] px-[18px] pt-[10px] pb-[20px] flex flex-col gap-[12px] shadow-[0_-12px_40px_rgba(15,23,42,0.18)] max-h-[84%] overflow-y-auto phone-scroll"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="w-[42px] h-[4px] rounded-full bg-[#cbd5e1] mx-auto shrink-0" />
+
+        <div className="flex items-start justify-between gap-2 pt-[2px]">
+          <div>
+            <h2 className="font-['Lato'] font-bold text-[22px] text-[#0f172a] leading-tight">
+              DigiLocker Wallet
+            </h2>
+            <p className="font-['Lato'] text-[11.5px] text-[#64748b] mt-[1px]">
+              Official Government Verified Documents
+            </p>
+          </div>
+          <button
+            onClick={onClose}
+            aria-label="Close wallet"
+            className="w-[36px] h-[36px] rounded-full bg-[#f1f5f9] hover:bg-slate-200 flex items-center justify-center text-[#475569] cursor-pointer shrink-0 transition"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Driving License Card */}
+        <button
+          onClick={onOpenDL}
+          className="w-full text-left bg-white border border-[#e2e8f0] hover:border-[#228cff] rounded-[20px] p-[14px] shadow-[0_2px_8px_rgba(15,23,42,0.04)] transition cursor-pointer space-y-[8px]"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-[12px] min-w-0">
+              <IndiaFlag className="w-[34px] h-[22px]" />
+              <div className="min-w-0 font-['Lato']">
+                <p className="font-bold text-[14px] text-[#0f172a] leading-tight">
+                  Driving License (DL)
+                </p>
+                <p className="text-[11px] text-[#475569] mt-[1px]">
+                  MH12 2024091876 &nbsp;|&nbsp; Class: MCWG
+                </p>
+              </div>
+            </div>
+            <span className="font-['Lato'] font-bold text-[9.5px] text-[#10b981] shrink-0 self-start">
+              ACTIVE & VALID
+            </span>
+          </div>
+          <div className="font-['Lato'] pt-[2px]">
+            <p className="text-[10.5px] font-semibold text-[#334155]">
+              Name: ANANYA RAJESH RATHI
+            </p>
+            <p className="text-[10px] text-[#94a3b8] mt-[1px]">
+              Valid Till: 13 Aug 2044 &nbsp;|&nbsp; Issued by RTO Pune
+            </p>
+          </div>
+        </button>
+
+        {/* Vehicle RC Card */}
+        <button
+          onClick={onOpenRC}
+          className="w-full text-left bg-white border border-[#e2e8f0] hover:border-[#228cff] rounded-[20px] p-[14px] shadow-[0_2px_8px_rgba(15,23,42,0.04)] transition cursor-pointer space-y-[8px]"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-[12px] min-w-0">
+              <div className="w-[34px] h-[34px] rounded-full bg-[#228cff] text-white flex items-center justify-center shrink-0">
+                <Bike className="w-4 h-4" />
+              </div>
+              <div className="flex items-center gap-[10px] min-w-0 font-['Lato']">
+                <p className="font-bold text-[12px] text-[#334155] whitespace-nowrap">
+                  MH 12 XX 1234
+                </p>
+                <p className="font-bold text-[12px] text-[#64748b] truncate">Honda Activa 6G</p>
+              </div>
+            </div>
+            <span className="font-['Lato'] font-bold text-[9.5px] text-[#10b981] shrink-0 self-start">
+              VERIFIED RC
+            </span>
+          </div>
+          <div className="font-['Lato'] pt-[2px]">
+            <p className="text-[10.5px] font-semibold text-[#334155]">
+              Chassis No: MD36A1928371239
+            </p>
+            <p className="text-[10px] text-[#94a3b8] mt-[1px]">
+              Fitness Valid Till: 13 Aug 2039 &nbsp;|&nbsp; Fuel: Petrol BS-VI
+            </p>
+          </div>
+        </button>
+
+        {/* Acko Insurance Card */}
+        <button
+          onClick={onOpenInsurance}
+          className="w-full text-left bg-[#eff6ff] border border-[#bfdbfe] hover:border-[#228cff] rounded-[20px] p-[14px] transition cursor-pointer space-y-[8px]"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-[12px] min-w-0">
+              <div className="w-[34px] h-[34px] rounded-full bg-[#2563eb] text-white flex items-center justify-center shrink-0">
+                <Shield className="w-4 h-4" />
+              </div>
+              <div className="min-w-0 font-['Lato']">
+                <p className="font-bold text-[13.5px] text-[#1e3a8a] leading-tight">
+                  Acko Comprehensive Insurance
+                </p>
+                <p className="font-bold text-[10.5px] text-[#2563eb] mt-[1px]">
+                  Policy: ACK-9821-3921
+                </p>
+              </div>
+            </div>
+            <span className="font-['Lato'] font-bold text-[9.5px] text-[#10b981] shrink-0 self-start">
+              ACTIVE & VALID
+            </span>
+          </div>
+          <div className="flex items-end justify-between gap-2 pt-[2px]">
+            <div className="font-['Lato']">
+              <p className="text-[10.5px] font-bold text-[#1e3a8a]">
+                Roadside ₹850 Challan Waiver Escrow Active
+              </p>
+              <p className="text-[10px] text-[#2563eb] mt-[1px]">Valid Till: 24 Dec 2026</p>
+            </div>
+            <span className="bg-white border border-[#93c5fd] text-[#2563eb] font-['Lato'] font-bold text-[9px] px-[10px] py-[4px] rounded-full shrink-0">
+              30% DISCOUNT
+            </span>
+          </div>
+        </button>
+
+        {/* Utility Chips Row */}
+        <div className="flex items-center justify-between gap-2">
+          <button
+            onClick={onOpenPUC}
+            className="inline-flex items-center gap-[6px] bg-[#fffbeb] border border-[#f59e0b] text-[#b45309] font-['Lato'] font-bold text-[10.5px] px-[12px] py-[5px] rounded-full cursor-pointer"
+          >
+            <span className="w-[6px] h-[6px] rounded-full bg-[#d97706]" />
+            <span>PUC Due in 12d →</span>
+          </button>
+          <button
+            onClick={onOpenAllDocs}
+            className="inline-flex items-center bg-[#eff6ff] border border-[#bfdbfe] text-[#2563eb] font-['Lato'] font-bold text-[10.5px] px-[12px] py-[5px] rounded-full cursor-pointer"
+          >
+            +2 Docs →
+          </button>
+        </div>
+
+        {/* Action Buttons */}
+        <button
+          onClick={onOpenQuickPass}
+          className="w-full h-[48px] rounded-[999px] bg-[#1668e3] hover:bg-[#0b57d0] text-white font-['Lato'] font-bold text-[13.5px] cursor-pointer transition shrink-0"
+        >
+          Show Quick QR Pass to Officer
+        </button>
+        <button
+          onClick={onOpenSync}
+          className="w-full h-[46px] rounded-[999px] bg-[#f1f5f9] border border-[#cbd5e1] text-[#334155] font-['Lato'] font-bold text-[12.5px] cursor-pointer shrink-0"
+        >
+          + Add PUC Certificate / Sync DigiLocker
         </button>
       </div>
     </div>
