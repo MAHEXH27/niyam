@@ -27,7 +27,7 @@ const TABS = [
   {
     id: 'profile',
     label: 'Profile',
-    activeIcon: 'figma/1229d3bcd9784a4e.svg',
+    activeIcon: 'figma/47e0509c1197fd68.svg',
     idleIcon: 'figma/4c1649c14df15083.svg',
     iconClass: 'w-[16px] h-[18px]',
   },
