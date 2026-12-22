@@ -120,7 +120,8 @@ export function App() {
     view === 'docs' ||
     view === 'streak' ||
     view === 'fine' ||
-    view === 'store';
+    view === 'store' ||
+    view === 'academy';
   const statusDark = view === 'scan' && !showOnboarding;
 
   return (
@@ -323,6 +324,7 @@ export function App() {
 
             {view === 'academy' && (
               <AcademyScreen
+                points={points}
                 initialModuleId={academyModuleId}
                 completedQuizzes={completedQuizzes}
                 onCompleteModule={handleCompleteModule}
