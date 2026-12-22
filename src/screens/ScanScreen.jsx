@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { assetUrl } from '../utils/assetUrl';
 import { StatusBar } from '../components/StatusBar';
+import { IconButtonBack } from '../components/IconButtonBack';
 
 export function ScanScreen({ onOpenFine, onBack }) {
   const [challanNo, setChallanNo] = useState('');
@@ -27,13 +28,7 @@ export function ScanScreen({ onOpenFine, onBack }) {
 
       {/* Header */}
       <div className="relative z-10 flex items-center justify-between pt-[14px] px-[25px] w-full">
-        <button
-          onClick={onBack}
-          aria-label="Go back"
-          className="bg-[#f2f5fd] border border-[#bdc6d8] flex h-[45.6px] w-[45.4px] items-center justify-center rounded-full cursor-pointer active:scale-95 transition"
-        >
-          <span className="font-['Inter'] text-[20px] text-[#475569] leading-none">←</span>
-        </button>
+        <IconButtonBack onClick={onBack} />
         <p className="font-['Lato'] font-bold text-[18px] text-white">Scan Challan</p>
         <button
           aria-label="More options"

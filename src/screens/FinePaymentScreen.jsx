@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { BlueScreenShell } from '../components/BlueScreenShell';
 import { HomeIndicator, StatusBar } from '../components/StatusBar';
+import { IconButtonBack } from '../components/IconButtonBack';
 import { assetUrl } from '../utils/assetUrl';
 
 const UPI_OPTIONS = [
@@ -41,13 +42,7 @@ export function FinePaymentScreen({ finePaid, onPayFine, onBack }) {
         <StatusBar />
 
         <div className="relative z-10 flex items-center justify-between pt-[14px] px-[25px]">
-          <button
-            onClick={onBack}
-            aria-label="Go back"
-            className="bg-[#f2f5fd] border border-[#bdc6d8] flex h-[45.6px] w-[45.4px] items-center justify-center rounded-full cursor-pointer active:scale-95 transition"
-          >
-            <span className="font-['Inter'] text-[20px] text-[#475569] leading-none">←</span>
-          </button>
+          <IconButtonBack onClick={onBack} />
           <button
             aria-label="More options"
             className="h-[45.6px] w-[45.4px] rounded-full cursor-pointer"
