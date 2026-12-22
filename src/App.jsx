@@ -54,6 +54,7 @@ function loadSavedState() {
 export function App() {
   const saved = loadSavedState();
   const [showOnboarding, setShowOnboarding] = useState(false);
+  const [onboardingStartStage, setOnboardingStartStage] = useState('intro');
   const [view, setView] = useState('home'); // home | scan | stats | profile | fine | docs | store | academy | streak
   const [points, setPoints] = useState(
     typeof saved?.points === 'number' ? saved.points : DEMO_USER.points
@@ -90,6 +91,13 @@ export function App() {
     } catch {
       // Ignore
     }
+  };
+
+  const handleSignOut = () => {
+    handleResetDemo();
+    setOnboardingStartStage('signin');
+    setShowOnboarding(true);
+    setView('home');
   };
 
   const handleCompleteModule = (moduleId, earnedPts) => {
@@ -149,7 +157,7 @@ export function App() {
             ['Rewards Store', () => { setShowOnboarding(false); setView('store'); }],
             ['Fine Waiver Flow', () => { setShowOnboarding(false); setView('fine'); }],
             ['Documents Vault', () => { setShowOnboarding(false); setView('docs'); }],
-            ['Onboarding Tour', () => setShowOnboarding(true)],
+            ['Onboarding Tour', () => { setOnboardingStartStage('intro'); setShowOnboarding(true); }],
           ].map(([label, action]) => (
             <button
               key={label}
@@ -172,6 +180,8 @@ export function App() {
 
         {showOnboarding ? (
           <OnboardingScreen
+            key={onboardingStartStage}
+            initialStage={onboardingStartStage}
             onFinish={() => {
               setShowOnboarding(false);
               setView('home');
@@ -229,7 +239,7 @@ export function App() {
                 streakDays={DEMO_USER.streakDays}
                 onNavigate={handleNavigate}
                 onOpenInvite={() => setShowInvite(true)}
-                onResetDemo={handleResetDemo}
+                onSignOut={handleSignOut}
                 onBack={() => setView('home')}
               />
             )}

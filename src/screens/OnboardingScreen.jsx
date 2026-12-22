@@ -31,9 +31,9 @@ const INTRO_SLIDES = [
   },
 ];
 
-export function OnboardingScreen({ onFinish }) {
+export function OnboardingScreen({ onFinish, initialStage = 'intro' }) {
   // 'intro' | 'signin' | 'register' | 'setup1' | 'setup2' | 'setup3' | 'setup4'
-  const [stage, setStage] = useState('intro');
+  const [stage, setStage] = useState(initialStage);
   const [introIdx, setIntroIdx] = useState(0);
   const [showPwd, setShowPwd] = useState(false);
   const [keepSigned, setKeepSigned] = useState(true);

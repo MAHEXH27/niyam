@@ -8,7 +8,7 @@ export function ProfileScreen({
   streakDays,
   onNavigate,
   onOpenInvite,
-  onResetDemo,
+  onSignOut,
   onBack,
 }) {
   return (
@@ -190,10 +190,10 @@ export function ProfileScreen({
             <img src={assetUrl('figma/671944423b941ce5.svg')} alt="" className="w-[6px] h-[12px]" />
           </div>
           <button
-            onClick={onResetDemo}
+            onClick={onSignOut}
             className="w-full text-left px-[18px] py-[13px] font-['Lato'] font-bold text-[13px] text-[#ef4444] hover:bg-red-50/60 transition cursor-pointer"
           >
-            Reset Demo / Sign Out
+            Sign Out
           </button>
         </div>
 
