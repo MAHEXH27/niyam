@@ -106,8 +106,8 @@ export function AcademyScreen({
 
         <div className="flex-1 overflow-y-auto phone-scroll p-4 space-y-4">
           <div className="bg-white rounded-[24px] overflow-hidden border border-slate-100 shadow-sm">
-            <div className="h-36 w-full bg-[#EBF4FF]">
-              <img src={q.image} alt={q.prompt} className="w-full h-full object-cover" />
+            <div className="h-44 w-full bg-[#EBF4FF]">
+              <img src={q.image} alt={q.prompt} className="w-full h-full object-cover object-top" />
             </div>
             <div className="p-4">
               <span className="text-[10.5px] font-black uppercase tracking-wider text-[#1677FF]">

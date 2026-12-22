@@ -184,12 +184,12 @@ export function StoreScreen({ points, onRedeemPoints, onBack }) {
 
       {/* Category Chips & Sort */}
       <div className="px-4 pt-3 pb-2 flex items-center gap-2">
-        <div className="flex-1 flex items-center gap-1.5 overflow-x-auto phone-scroll">
+        <div className="flex-1 flex items-center gap-1 overflow-x-auto phone-scroll min-w-0">
           {STORE_CATEGORIES.map((cat) => (
             <button
               key={cat}
               onClick={() => setCategory(cat)}
-              className={`px-3.5 py-1.5 rounded-full text-[12px] font-bold whitespace-nowrap transition cursor-pointer ${
+              className={`px-2.5 py-1.5 rounded-full text-[11.5px] font-bold whitespace-nowrap transition cursor-pointer ${
                 category === cat
                   ? 'bg-[#1677FF] text-white shadow-sm'
                   : 'bg-white text-[#475569] border border-slate-200'
