@@ -31,7 +31,8 @@ import {
   DigiLockerWalletSheet,
 } from './screens/DocumentSubScreens';
 import { StreakScreen } from './screens/StreakScreen';
-import { NotificationsSheet, InviteFriendsSheet } from './components/ActionSheets';
+import { NotificationsScreen } from './screens/NotificationsScreen';
+import { InviteFriendsSheet } from './components/ActionSheets';
 
 const STORAGE_KEY = 'niyam_app_state_v1';
 
@@ -67,7 +68,6 @@ export function App() {
   const [showSyncSheet, setShowSyncSheet] = useState(false);
   const [showShareSheet, setShowShareSheet] = useState(false);
   const [showWalletSheet, setShowWalletSheet] = useState(false);
-  const [showNotifications, setShowNotifications] = useState(false);
   const [showInvite, setShowInvite] = useState(false);
 
   useEffect(() => {
@@ -124,7 +124,8 @@ export function App() {
     view === 'streak' ||
     view === 'fine' ||
     view === 'store' ||
-    view === 'academy';
+    view === 'academy' ||
+    view === 'notifications';
   const statusDark = view === 'scan' && !showOnboarding;
 
   return (
@@ -189,7 +190,7 @@ export function App() {
                   setAcademyModuleId(id);
                   setView('academy');
                 }}
-                onOpenNotifications={() => setShowNotifications(true)}
+                onOpenNotifications={() => setView('notifications')}
               />
             )}
 
@@ -325,6 +326,13 @@ export function App() {
               />
             )}
 
+            {view === 'notifications' && (
+              <NotificationsScreen
+                onBack={() => setView('home')}
+                onNavigate={handleNavigate}
+              />
+            )}
+
             {view === 'academy' && (
               <AcademyScreen
                 points={points}
@@ -372,12 +380,6 @@ export function App() {
             )}
 
             {showSyncSheet && <SyncDocumentSheet onClose={() => setShowSyncSheet(false)} />}
-            {showNotifications && (
-              <NotificationsSheet
-                onClose={() => setShowNotifications(false)}
-                onNavigate={handleNavigate}
-              />
-            )}
             {showInvite && <InviteFriendsSheet onClose={() => setShowInvite(false)} />}
             {showShareSheet && (
               <ShareOptionsSheet
