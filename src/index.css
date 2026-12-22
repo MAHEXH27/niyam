@@ -54,17 +54,17 @@ body {
   .iphone-shell {
     background: linear-gradient(
       145deg,
-      #eef1f5 0%,
-      #c5cbd4 22%,
-      #e6eaf0 48%,
-      #a8b0bc 76%,
-      #dce1e8 100%
+      #454a54 0%,
+      #1b1e24 22%,
+      #343942 48%,
+      #121419 76%,
+      #2c3038 100%
     );
     box-shadow:
-      0 34px 80px rgba(15, 23, 42, 0.24),
-      0 10px 26px rgba(15, 23, 42, 0.12),
-      inset 0 1px 1px rgba(255, 255, 255, 0.9),
-      inset 0 -1px 2px rgba(71, 85, 105, 0.35);
+      0 36px 85px rgba(15, 23, 42, 0.34),
+      0 12px 28px rgba(15, 23, 42, 0.18),
+      inset 0 1px 1px rgba(255, 255, 255, 0.24),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.7);
   }
 
   .phone-frame {
